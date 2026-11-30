@@ -185,7 +185,6 @@ abbr[title] { text-decoration: underline dotted #9b97ad; text-underline-offset: 
 .toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 9px 12px; border-bottom: 1px solid var(--line); }
 .toolbar.export { border-top: 1px solid var(--line); border-bottom: 0; }
 .toolbar select { padding: 3px 6px; font-size: 13px; }
-.toolbar select.level { width: auto; max-width: 76px; }
 .cluster { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
 .readings { background: #fff8e6; border-radius: 7px; padding: 2px 4px; font-size: 13px; }
 .options { display: flex; flex-wrap: wrap; gap: 4px 14px; padding: 7px 12px; font-size: 13px; border-bottom: 1px solid var(--line); }

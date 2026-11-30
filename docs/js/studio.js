@@ -562,8 +562,8 @@
         <div class="cluster"><button class="btn small" data-act="out" aria-label="Zoom out">−</button>
           <button class="btn small" data-act="fit">Fit</button><button class="btn small" data-act="in" aria-label="Zoom in">+</button></div>
         ${s.view === 'tree' ? `<button class="btn small ${s.several ? 'on' : ''}" data-act="several" aria-pressed="${s.several}">Select several</button>` : ''}
-        ${s.method === 'thomas' && s.view === 'tree' ? `<select id="level" class="level" aria-label="Detail as in chapter" title="Detail as in chapter: ${esc(LEVELS[s.level - 1])}">${LEVELS.map((name, i) =>
-          `<option value="${i + 1}" title="${esc(name)}" ${i + 1 === s.level ? 'selected' : ''}>Ch. ${i + 1}</option>`).join('')}</select>` : ''}
+        ${s.method === 'thomas' && s.view === 'tree' ? `<label class="inline">Detail as in chapter <select id="level">${LEVELS.map((name, i) =>
+          `<option value="${i + 1}" ${i + 1 === s.level ? 'selected' : ''}>${esc(name)}</option>`).join('')}</select></label>` : ''}
         <button class="btn small primary" data-act="present">Present</button>
       </div>
       <div class="options">${OPTIONS.filter(([key]) => (key === 'oneVerb' ? s.method === 'thomas'
