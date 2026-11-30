@@ -150,9 +150,10 @@ VP -> PP* NP? NP? V TENSE?`;
     const toy = HT.legacy.methods.method2;
     const toyRules = `${Object.entries(toy.grammar).map(([lhs, list]) => `${lhs} → ${list.map((r) => r.join(' ')).join(' | ')}`).join('\n')}\nroots: ${toy.roots.join(' ')}`;
     const current = HT.studio.state.method;
-    const LEVEL = { thomas: 'beginners', method2: 'novice', custom: 'customise', xbar: 'intermediate' };
+    const LEVEL = { thomas: 'beginners', method2: 'novice', custom: 'customise', xbar: 'intermediate', minimal: 'advanced' };
+    const KIND = Object.fromEntries(HT.studio.METHODS.map(([id, , tag]) => [id, tag]));
     const card = (id, title, summary, body, use = 'Use this method', buttons = '') => `<details class="card method" data-method="${id}">
-      <summary><span class="method-title">${esc(title)}</span><span class="pill">${LEVEL[id]}</span>${id === current ? '<span class="pill">In use</span>' : ''}
+      <summary><span class="method-title">${esc(title)}</span><span class="pill tag">${esc(KIND[id])}</span><span class="pill">${LEVEL[id]}</span>${id === current ? '<span class="pill">In use</span>' : ''}
         <span class="method-summary">${esc(summary)}</span></summary>
       <div class="method-body">${body}<div class="row method-actions">${buttons}<button class="btn primary" data-use="${id}">${esc(use)}</button></div></div></details>`;
 
@@ -204,7 +205,27 @@ VP -> PP* NP? NP? V TENSE?`;
         <p class="hint">Not built in: a fronted object (scrambling) and relative clauses on objects. Draw these by hand in Make Structure.</p>
         <details><summary>Complete parser grammar</summary>
           <pre class="mono grammar" tabindex="0">${esc(HT.grammar.xbar)}</pre>
-          <button class="btn" data-copy="xbar">Copy into Method 3: My Grammar</button></details>`)}`;
+          <button class="btn" data-copy="xbar">Copy into Method 3: My Grammar</button></details>`)}
+      ${card('minimal', 'Method 5: Minimalist Grammar', 'One operation, Merge, builds every structure two pieces at a time; features drive agreement and movement.', `
+        <p>The Minimalist Program (Chomsky 1995) asks how little a grammar needs. Its core is a single operation:</p>
+        <ul class="mono rules"><li>Merge(α, β) → {α, β}, labelled by the head</li>
+          <li>External Merge: a new word or phrase joins the tree</li><li>Internal Merge (movement): something already in the tree joins it again, higher up</li>
+          <li>Agree: a head with unvalued features (T, v) takes their values from a phrase it c-commands</li></ul>
+        <div class="lesson-grid">
+          <div><h3>Clause spine</h3><ul class="mono rules">
+            <li>CP → C TP (C first: कि सीता आएगी)</li><li>TP → subject T′;  T′ → … T</li><li>vP → ⟨subject⟩ v′;  v′ → VP v</li><li>VP → object V</li></ul></div>
+          <div><h3>Compared with X-bar (Method 4)</h3><ul>
+            <li><b>Bare phrase structure</b>: a projection that does not branch is not drawn, so राम is [N राम], not [NP [N′ [N राम]]].</li>
+            <li><b>Subject inside vP</b>: the subject is merged in vP and moves to TP. The lower copy is shown in angle brackets, ⟨राम ने⟩.</li>
+            <li><b>Light verb v</b>: a vector verb (खा <b>गया</b>) is v; otherwise v is silent (∅).</li></ul></div>
+          <div><h3>Questions it raises for Hindi</h3><ul>
+            <li>राम ने रोटी खाई: T agrees with the object. Does Agree skip a subject that has ने?</li>
+            <li>राम क्या खाता है: is क्या moved covertly, or not at all (wh-in-situ)?</li>
+            <li>मुझे भूख लगी है: where is a dative subject merged?</li></ul></div>
+        </div>
+        <p class="hint">How it works here: the sentence is parsed with the Method 4 grammar and redrawn in bare phrase structure, with the subject's copy in vP.
+          Not drawn: features, Agree and case; unaccusative verbs (गिरा) still get the subject in vP; scrambling and wh-movement are not shown as movement.</p>
+        <p class="hint">Reading: Chomsky (1995), The Minimalist Program; Adger (2003), Core Syntax: A Minimalist Approach.</p>`)}`;
 
     const area = el.querySelector('#grammar-text');
     const status = el.querySelector('#grammar-status');
@@ -350,6 +371,7 @@ VP -> PP* NP? NP? V TENSE?`;
         'Method 1, Thomas adapted to Hindi: free word order beyond a fronted object (आम को राम ने खाया), causatives (करवाना), ellipsis and gapping, and questions or relative clauses that reach into a lower clause. Case is checked only for common mistakes with ने.',
         'Method 2, toy fragment: by design it covers only simple clauses: masculine and feminine nouns, transitive and intransitive verbs with -ता है / -ती है, case-marked objects, sentence coordination and sentential negation. There are no pronouns, adjectives, determiners, adverbs, postpositional phrases or embedded clauses, and it gives one tree per sentence.',
         'Method 3, My Grammar: it handles exactly what your rules describe and nothing more. Functions appear only where you mark them (=S, =dO …), and a word can only take the categories your rules use.',
+        'Method 5, Minimalist grammar: it uses the Method 4 parse, so it has the same gaps. Features, Agree and case are not drawn, and every subject is placed in vP, even with unaccusative verbs.',
         'Method 4, X-bar theory: fronted (scrambled) objects, relative clauses on objects (जो किताब मैंने पढ़ी), PRO subjects of non-finite clauses, and VP-shell analyses of ditransitives. There is no visible C in relative clauses, and P marks only the lexical verb. The chapter-by-chapter notation applies to Method 1 only.',
       ]],
       ['What is the Hindi Lab?', 'A space for building arguments about Hindi, with tabs in the order a newcomer needs them: Concepts, Compare (an English tree beside its Hindi equivalent), method lessons, a Corpus, and Whatzit? research questions. Each question has a data set of sentences with your judgements (* for ungrammatical, ? for doubtful); run it against a method to see where the analysis accepts sentences it should reject, or rejects sentences it should accept. The password marks the Lab as a space for invited students; it is not a security lock. Data stay in your browser.'],

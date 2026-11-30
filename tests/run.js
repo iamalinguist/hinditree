@@ -4,7 +4,7 @@
 const assert = require('node:assert/strict');
 const path = require('node:path');
 
-for (const file of ['util', 'lexicon', 'tagger', 'grammar', 'parser', 'tree', 'legacy', 'lessons', 'render', 'karaka']) {
+for (const file of ['util', 'lexicon', 'tagger', 'grammar', 'parser', 'tree', 'minimalist', 'legacy', 'lessons', 'render', 'karaka']) {
   require(path.join(__dirname, '..', 'docs', 'js', `${file}.js`));
 }
 const { lexicon, tagger, grammar, parser, tree, legacy, lessons, render } = globalThis.HT;
@@ -330,6 +330,19 @@ test('Whatzit?: stations are complete and their evidence reads as Lab lines', ()
     const rows = globalThis.HT.labLines(x.evidence);
     assert.ok(!x.evidence || rows.some((r) => r.sentence), x.id);
     rows.filter((r) => r.sentence).forEach((r) => assert.match(r.sentence, /^[ऀ-ॿ]/, `${x.id}: ${r.sentence}`));
+  }
+});
+
+test('Method 5: Minimalist trees keep the words, prune non-branching nodes and put the subject in vP', () => {
+  const g = parser.compile(grammar.xbar);
+  for (const text of ['राम ने सेब खाया', 'राम सेब खा रहा है', 'राम सेब खा गया', 'लड़का घर गया', 'राम ने कहा कि सीता आएगी']) {
+    const [first] = parser.parse(tagger.tag(text), g).trees;
+    const mp = globalThis.HT.minimalist.convert(first);
+    assert.equal(tree.text(mp), tree.text(first), text);
+    const nodes = [];
+    tree.walk(mp, (n) => { if (!tree.isLeaf(n)) nodes.push(n); });
+    assert.ok(nodes.some((n) => n.l === 'vP' && n.c[0].tri), `${text}: subject copy in vP`);
+    assert.ok(!nodes.some((n) => n.c.length === 1 && !tree.isLeaf(n.c[0]) && n !== mp), `${text}: a non-branching node is left`);
   }
 });
 

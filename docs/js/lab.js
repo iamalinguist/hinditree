@@ -19,7 +19,7 @@
   'use strict';
   const { esc, store, toast } = HT.util;
 
-  const METHODS = [['thomas', 'Method 1: Thomas, adapted to Hindi'], ['xbar', 'Method 4: X-Bar Theory'], ['custom', 'Method 3: My Grammar']];
+  const METHODS = [['thomas', 'Method 1: Thomas, adapted to Hindi'], ['xbar', 'Method 4: X-Bar Theory'], ['minimal', 'Method 5: Minimalist Grammar'], ['custom', 'Method 3: My Grammar']];
   const STARTER = {
     name: 'ने, aspect and agreement',
     text: `# ने needs a perfective transitive verb

@@ -134,6 +134,7 @@ label.inline select { min-width: 0; color: var(--ink); }
 .hint { color: var(--muted); font-size: 13px; }
 .hint.bad { color: #a3243b; }
 .pill { background: var(--brand-soft); color: var(--brand); border-radius: 99px; padding: 3px 11px; font-size: 13px; }
+.pill.tag { background: transparent; border: 1px solid var(--brand); }
 .mono { font-family: var(--mono); font-size: 13px; }
 pre.mono { background: var(--bg); padding: 12px; border-radius: 8px; overflow: auto; }
 pre.grammar { max-height: 420px; }

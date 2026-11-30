@@ -13,13 +13,21 @@
     'NP', "N'", 'VP', 'Vgp', 'AP', 'AdvP', 'PP', 'POSS', 'DET', 'N', 'PRO', 'V', 'AUX', 'TENSE',
     'MOD', 'PERF', 'PROG', 'HAB', 'PASS', 'VEC', 'NEG', 'A', 'Adv', 'deg', 'P', 'CASE', 'sub', 'coord', 'part'];
   const LEVELS = ['1 · Categories and phrases', '2 · AdvP, PP, AP', '3 · Verb classes', '4 · Verb group', '5 · N′ in the noun phrase', '6 · Clauses and triangles'];
+  // The methods, with a tag for the kind of grammar each is.
+  const METHODS = [
+    ['thomas', 'Method 1: Thomas, adapted to Hindi', 'descriptive'],
+    ['method2', 'Method 2: Toy Fragment by Tripathi et al.', 'computational'],
+    ['custom', 'Method 3: My Grammar', 'your own rules'],
+    ['xbar', 'Method 4: X-Bar Theory', 'generative: X-bar'],
+    ['minimal', 'Method 5: Minimalist Grammar', 'generative: Minimalist'],
+  ];
   const OPTIONS = [['oneVerb', 'Light verbs as one verb'], ['suffixes', 'Show suffixes'], ['functions', 'Functions'], ['gloss', 'Glosses'], ['translit', 'Transliteration'], ['english', 'Translation'],
     ['triangles', 'Triangles for S₂'], ['align', 'Align words'], ['color', 'Colour'], ['blank', 'Blank labels (quiz)']];
 
   const s = {
     text: '', english: '', note: '', tokens: [], trees: [], index: 0, tree: null, chunks: null,
     error: '', warnings: [], exercise: null, feedback: null,
-    method: ['thomas', 'method2', 'custom', 'xbar'].includes(store.get('method')) ? store.get('method') : 'thomas',
+    method: METHODS.some(([id]) => id === store.get('method')) ? store.get('method') : 'thomas',
     level: 4,
     opts: { functions: true, gloss: false, translit: false, triangles: false, align: true, color: true, blank: false, ...store.get('options', {}), english: false },
     // The analysed Hindi sentence that the English translation belongs to,
@@ -37,7 +45,7 @@
   const customText = () => store.get('grammar', HT.pages.STARTER_GRAMMAR);
 
   function grammarFor(method) {
-    const text = method === 'custom' ? customText() : method === 'xbar' ? HT.grammar.xbar : HT.grammar.thomas;
+    const text = method === 'custom' ? customText() : method === 'xbar' || method === 'minimal' ? HT.grammar.xbar : HT.grammar.thomas;
     if (!compiled.has(text)) compiled.set(text, HT.parser.compile(text));
     return compiled.get(text);
   }
@@ -67,7 +75,7 @@
     // "Show suffixes" draws -ता and -या under HAB and PERF instead of a silent element.
     // Not in exercises, which are marked against whole-word model answers.
     const split = s.opts.suffixes && !s.exercise;
-    if (s.method !== 'thomas') return split && s.method === 'xbar' ? T.suffixes(s.tree) : s.tree;
+    if (s.method !== 'thomas') return split && ['xbar', 'minimal'].includes(s.method) ? T.suffixes(s.tree) : s.tree;
     const view = T.present(baseTree(s.tree), s.level, { triangles: s.level === 6 && s.opts.triangles });
     return split ? T.suffixes(view) : view;
   }
@@ -112,7 +120,7 @@
   function predict(text, method) {
     const tokens = tokensFor(text, method);
     const result = HT.parser.parse(tokens, grammarFor(method));
-    const flags = method === 'thomas' || method === 'xbar' ? HT.tagger.check(tokens) : [];
+    const flags = ['thomas', 'xbar', 'minimal'].includes(method) ? HT.tagger.check(tokens) : [];
     return { trees: result.trees.length, flags, error: result.error || '' };
   }
 
@@ -138,11 +146,13 @@
   function parse() {
     s.karakaFix = {};
     const result = isLegacy() ? HT.legacy.parse(s.tokens, s.method) : HT.parser.parse(s.tokens, grammar());
+    // Method 5 parses with the X-bar grammar and redraws each tree in bare phrase structure.
+    if (s.method === 'minimal') result.trees = result.trees.map(HT.minimalist.convert);
     Object.assign(s, {
       trees: result.trees, index: 0, tree: result.trees[0] || null, error: result.error || '',
       chunks: result.chunks || null, selected: [], step: Infinity, feedback: null,
     });
-    s.warnings = s.method === 'thomas' || s.method === 'xbar' ? HT.tagger.check(s.tokens) : [];
+    s.warnings = ['thomas', 'xbar', 'minimal'].includes(s.method) ? HT.tagger.check(s.tokens) : [];
   }
 
   function analyse() {
@@ -207,7 +217,7 @@
       tree, trees: [], tokens: [], chunks: null, error: '', warnings: [], word: null, selected: [], exercise: null, feedback: null,
       text: String(data.text || T.text(tree)).slice(0, 1000), english: String(data.english || '').slice(0, 1000), englishFor: String(data.text || T.text(tree)).slice(0, 1000),
       note: String(data.note || '').slice(0, 2000), step: Infinity, zoom: 0,
-      method: ['custom', 'xbar'].includes(data.method) || isLegacyId(data.method) ? data.method : 'thomas',
+      method: ['custom', 'xbar', 'minimal'].includes(data.method) || isLegacyId(data.method) ? data.method : 'thomas',
       level: Math.min(6, Math.max(1, Math.floor(Number(data.level)) || 4)),
     });
     s.opts.triangles = !!data.triangles;
@@ -359,7 +369,7 @@
     if (!s.tokens.length) return '';
     // With "Show suffixes", a silent element that the tree draws as a suffix says so:
     // (hab) = -ता, the suffix of खाता.
-    const split = s.opts.suffixes && !s.exercise && s.view === 'tree' && ['thomas', 'xbar'].includes(s.method);
+    const split = s.opts.suffixes && !s.exercise && s.view === 'tree' && ['thomas', 'xbar', 'minimal'].includes(s.method);
     const kinds = { '(hab)': 'hab', '(perf)': 'perf', '(fut)': 'fut' };
     const shownAs = (t, i) => {
       if (!split || !t.abs || !kinds[t.w]) return '';
@@ -552,10 +562,12 @@
         <div class="cluster"><button class="btn small" data-act="out" aria-label="Zoom out">−</button>
           <button class="btn small" data-act="fit">Fit</button><button class="btn small" data-act="in" aria-label="Zoom in">+</button></div>
         ${s.view === 'tree' ? `<button class="btn small ${s.several ? 'on' : ''}" data-act="several" aria-pressed="${s.several}">Select several</button>` : ''}
+        ${s.method === 'thomas' && s.view === 'tree' ? `<label class="inline">Detail as in chapter <select id="level">${LEVELS.map((name, i) =>
+          `<option value="${i + 1}" ${i + 1 === s.level ? 'selected' : ''}>${esc(name)}</option>`).join('')}</select></label>` : ''}
         <button class="btn small primary" data-act="present">Present</button>
       </div>
       <div class="options">${OPTIONS.filter(([key]) => (key === 'oneVerb' ? s.method === 'thomas'
-        : key === 'suffixes' ? s.view === 'tree' && ['thomas', 'xbar'].includes(s.method)
+        : key === 'suffixes' ? s.view === 'tree' && ['thomas', 'xbar', 'minimal'].includes(s.method)
         : s.view === 'tree' ? key !== 'triangles' || s.level === 6 : ['gloss', 'english'].includes(key))).map(([key, name]) =>
         `<label${key === 'oneVerb' ? ' title="Draw compound verbs (खा लिया) and conjunct verbs (मदद की) as one complex V"'
           : key === 'suffixes' ? ' title="Draw the aspect suffix under its own node: [V खा] [HAB -ता] instead of [V खाता] [HAB (hab)]"' : ''}><input type="checkbox" data-opt="${key}" ${s.opts[key] ? 'checked' : ''}> ${name}</label>`).join('')}</div>
@@ -591,12 +603,8 @@
           ${navigator.onLine ? '' : '<span class="hint">Convert needs an internet connection.</span>'}</div>
         <div class="row">
           <button class="btn primary" data-act="analyse">Analyse</button>
-          <label class="inline">Method <select id="method">${[
-            ['thomas', 'Method 1: Thomas, adapted to Hindi'], ['method2', 'Method 2: Toy Fragment by Tripathi et al.'],
-            ['custom', 'Method 3: My Grammar'], ['xbar', 'Method 4: X-Bar Theory'],
-          ].map(([id, name]) => `<option value="${id}" ${id === s.method ? 'selected' : ''}>${esc(name)}</option>`).join('')}</select></label>
-          ${s.method === 'thomas' ? `<label class="inline">Detail as in chapter <select id="level">${LEVELS.map((name, i) =>
-            `<option value="${i + 1}" ${i + 1 === s.level ? 'selected' : ''}>${esc(name)}</option>`).join('')}</select></label>` : ''}
+          <label class="inline">Method <select id="method">${METHODS.map(([id, name, tag]) =>
+            `<option value="${id}" ${id === s.method ? 'selected' : ''}>${esc(name)} · ${esc(tag)}</option>`).join('')}</select></label>
         </div>
       </section>
       ${messages()}
@@ -822,7 +830,7 @@
     report() {
       // Opens the user's own email program; nothing is sent automatically.
       const view = shown();
-      const method = { thomas: 'Method 1', method2: 'Method 2', custom: 'Method 3', xbar: 'Method 4' }[s.method] || s.method;
+      const method = (METHODS.find(([id]) => id === s.method) || [s.method, s.method])[1];
       const body = [`Sentence: ${s.text}`, s.english ? `English: ${s.english}` : '', `Method: ${method}`,
         view ? `Tree: ${T.toBracket(view)}` : `Problem: ${s.error || 'no tree'}`, '', 'What looks wrong:', ''].filter((x, i) => x || i > 3).join('\n');
       const address = 'vivek.tripathi@ashoka.edu.in';
@@ -1013,5 +1021,5 @@ ${body}`;
     for (const type of ['online', 'offline']) window.addEventListener(type, () => { if (host && host.isConnected) render(); });
   }
 
-  HT.studio = { FUNCTIONS, init, mount, loadExample, loadExercise, loadSaved, loadSentence, predict, treeFor, treesFor, setMethod, state: s };
+  HT.studio = { METHODS, FUNCTIONS, init, mount, loadExample, loadExercise, loadSaved, loadSentence, predict, treeFor, treesFor, setMethod, state: s };
 })(globalThis.HT = globalThis.HT || {});
