@@ -19,7 +19,6 @@
     { id: 'method', name: 'Method and synthesis', hi: 'पद्धति और संश्लेषण', blurb: 'How sure are we, and what does it add up to?' },
   ];
 
-  const STATUSES = [['', 'Not started'], ['reading', 'Reading'], ['data', 'Collecting data'], ['arguing', 'Arguing'], ['written', 'Written up']];
 
   const STATIONS = [
     {
@@ -102,7 +101,7 @@
         'For 50 common verbs, check each behaviour separately: takes an object, takes ने, passivises, can drop the object, has an intransitive or causative partner.',
         'If the behaviours do not cluster, the single feature is not doing the work, and you can say what does instead (family, meaning, aspect).',
       ],
-      tool: 'The Method 1 verb classes ([trans], [intrans], [ditrans]...) are exactly this feature: list the verbs where the class gives the wrong prediction, using the Workbench to see which sentences it accepts wrongly. Method 1 draws मैंने खा लिया with an understood object [NP=dO pro]: that is H1 in the tree. H2 says there is no object at all, so the pro is the claim to argue against.',
+      tool: 'The Method 1 verb classes ([trans], [intrans], [ditrans]...) are exactly this feature: list the verbs where the class gives the wrong prediction, using “Test the data” to see which sentences it accepts wrongly. Method 1 draws मैंने खा लिया with an understood object [NP=dO pro]: that is H1 in the tree. H2 says there is no object at all, so the pro is the claim to argue against.',
       readings: ['Paul Hopper and Sandra Thompson (1980), Transitivity in grammar and discourse, Language', 'Colin Masica (1976), Defining a Linguistic Area: South Asia (Chicago)', 'Gillian Ramchand (2008), Verb Meaning and the Lexicon (Cambridge)', 'Tara Mohanan (1994), Argument Structure in Hindi'],
       output: 'A paper: "Transitivity is not a category of Hindi grammar", with the 50-verb table as its evidence.',
       next: 'If transitivity does not decide ने, what does? Look at ने next.',
@@ -129,7 +128,7 @@
         'For each, ask speakers and a corpus: is ने optional, and does it change the meaning (deliberate vs involuntary)?',
         'A structural account predicts no meaning difference; a semantic one predicts one. Also check regional varieties where ने is lost.',
       ],
-      tool: 'The starter data set "ने, aspect and agreement" in the Workbench already has these sentences. Run it against each method.',
+      tool: 'The evidence is already this question’s data set under “Test the data”, and the starter data set "ने, aspect and agreement" has more. Run them against each method.',
       readings: ['Tara Mohanan (1994), Argument Structure in Hindi (CSLI)', 'Miriam Butt (2006), Theories of Case (Cambridge)', 'Miriam Butt and Tracy Holloway King (2004), The status of case', 'Anoop Mahajan (1990), The A/A-bar distinction and movement theory (MIT dissertation)'],
       output: 'A data paper on ने with intransitive and "exceptional" transitive verbs, with corpus counts.',
       next: 'ने marks subjects; को marks some objects. Look at the object next.',
@@ -641,7 +640,7 @@
         'Run a small rating study (for example a 1 to 7 scale) with speakers from several regions.',
         'Report which judgements replicate, which are gradient, and which vary by region.',
       ],
-      tool: 'The % mark in the Workbench records disagreement; keep one data set per speaker group to compare them.',
+      tool: 'The % mark under “Test the data” records disagreement; keep one data set per speaker group to compare them.',
       readings: ['Jon Sprouse and Diogo Almeida (2012), Assessing the reliability of textbook data in syntax, Journal of Linguistics', 'Shravan Vasishth and Richard Lewis (2006), Argument-head distance and processing complexity, Language', 'Colin Masica (1991), The Indo-Aryan Languages (Cambridge)'],
       output: 'A replication study of Hindi textbook judgements.',
       next: 'Judgement data also tests machines. Turn the replicated judgements into a benchmark.',
@@ -663,7 +662,7 @@
         'Check what multilingual benchmarks already cover for Hindi (for example agreement) and what they leave out.',
         'Score several models; report by phenomenon, not just the average.',
       ],
-      tool: 'The parser and the Workbench already sort sentences into accepted and rejected: use them to check each pair before release.',
+      tool: 'The parser and “Test the data” already sort sentences into accepted and rejected: use them to check each pair before release.',
       readings: ['Alex Warstadt and others (2020), BLiMP: The Benchmark of Linguistic Minimal Pairs, TACL', 'Riyaz Ahmad Bhat and others (2017), The Hindi/Urdu Treebank Project (Handbook of Linguistic Annotation)', 'Universal Dependencies, Hindi HDTB treebank'],
       output: 'An open Hindi minimal-pair dataset and paper.',
       next: 'Models often fail where Hindi differs from English. List those differences next.',
@@ -763,23 +762,35 @@
     },
   ];
 
-  /** Draws the tab. lab gives { data, save, addToSet }. */
+  /** Draws the tab. lab gives { data, save, open, run, newId, METHODS }. */
   function render(el, lab) {
-    const { data, save, addToSet, open } = lab;
+    const { data, save, open, run, newId, METHODS } = lab;
+    // Earlier notes ({ status, view, found }) are kept in the data and in Export, but no longer shown.
     const state = data.whatzit || (data.whatzit = { open: STATIONS[0].id, notes: {} });
-    if (!state.notes) state.notes = {};
     if (!STATIONS.some((x) => x.id === state.open)) state.open = STATIONS[0].id;
     const index = STATIONS.findIndex((x) => x.id === state.open);
     const st = STATIONS[index];
     const terms = HT.concepts ? HT.concepts.forStation(st.id) : [];
-    const note = state.notes[st.id] || {};
-    const status = (id) => (state.notes[id] && state.notes[id].status) || '';
-    const done = STATIONS.filter((x) => status(x.id) === 'written').length;
+
+    // Each question has its own data set, created from its evidence the first time it is opened.
+    // Opening a question makes its data set the current one, so lesson examples and Corpus
+    // sentences are added to it.
+    let own = data.sets.find((x) => x.station === st.id);
+    if (!own && run) {
+      own = { id: newId(), name: st.title, station: st.id, text: st.evidence || '', notes: '' };
+      data.sets.push(own);
+    }
+    if (state.lastOpen !== st.id && own) {
+      data.current = own.id;
+      state.lastOpen = st.id;
+    }
+    const set = data.sets.find((x) => x.id === data.current) || own;
+    if (!(METHODS || []).some(([id]) => id === data.method)) data.method = 'thomas';
+    save(data);
 
     const node = (x) => {
       const n = STATIONS.indexOf(x) + 1;
-      return `<button class="wz-node ${x.id === st.id ? 'on' : ''} ${status(x.id) ? `s-${status(x.id)}` : ''}" data-station="${x.id}"
-        aria-pressed="${x.id === st.id}" title="${esc(STATUSES.find(([v]) => v === status(x.id))[1])}">
+      return `<button class="wz-node ${x.id === st.id ? 'on' : ''}" data-station="${x.id}" aria-pressed="${x.id === st.id}">
         <span class="wz-num">${n}</span><span class="wz-name">${esc(x.title)}<span lang="hi">${esc(x.hi)}</span></span></button>`;
     };
     const mark = (line) => {
@@ -797,8 +808,6 @@
         <div class="wz-phases">${PHASES.map((p, i) => `<div class="wz-phase">
           <p class="wz-phase-name"><b>${['I', 'II', 'III', 'IV'][i]}. ${esc(p.name)}</b><span lang="hi">${esc(p.hi)}</span><span class="hint">${esc(p.blurb)}</span></p>
           <div class="wz-line">${STATIONS.filter((x) => x.phase === p.id).map(node).join('')}</div></div>`).join('')}</div>
-        <p class="hint wz-progress">${done} of ${STATIONS.length} written up.
-          <span class="wz-key"><i class="s-reading"></i>reading <i class="s-data"></i>data <i class="s-arguing"></i>arguing <i class="s-written"></i>written</span></p>
       </section>
 
       <section class="card wz-detail">
@@ -817,19 +826,29 @@
 
       <div class="lesson-cards">
         ${evidence ? `<section class="card lesson-card"><h2>Evidence</h2><ul class="wz-evidence">${evidence}</ul>
-          <p class="hint">Starting judgements: check them with speakers.</p>
-          <button class="btn small" id="wz-add">Add these to my data set</button></section>` : ''}
+          <p class="hint">Starting judgements: check them with speakers. They are also the starting data under “Test the data” below.</p></section>` : ''}
         <section class="card lesson-card"><h2>How the argument goes</h2><ol>${st.argument.map((a) => `<li>${esc(a)}</li>`).join('')}</ol>
           <p><b>With HindiTree:</b> ${esc(st.tool)}</p></section>
         <section class="card lesson-card"><h2>Readings</h2><ul>${st.readings.map((r) => `<li>${esc(r)}</li>`).join('')}</ul>
           <p><b>Result:</b> ${esc(st.output)}</p>${st.next ? `<p class="hint"><b>Next:</b> ${esc(st.next)}</p>` : ''}</section>
-        <section class="card lesson-card wz-notes"><h2>Notes</h2>
-          <label class="inline">Status <select id="wz-status">${STATUSES.map(([v, name]) =>
-            `<option value="${v}" ${v === (note.status || '') ? 'selected' : ''}>${esc(name)}</option>`).join('')}</select></label>
-          <label class="wz-field">Position<textarea id="wz-view" rows="5" placeholder="Which hypothesis, and why?">${esc(note.view || '')}</textarea></label>
-          <label class="wz-field">Evidence and sources found<textarea id="wz-found" rows="5" placeholder="Sentences, counts, papers">${esc(note.found || '')}</textarea></label>
-          <p class="hint">Kept in this browser with the Lab. Use Export Lab on the Workbench to keep a copy.</p></section>
       </div>
+
+      ${set && run ? `<section class="card wz-test">
+        <div class="row between"><h2>Test the data</h2>
+          <label class="inline">Data set <select id="wz-set">${data.sets.map((x) =>
+            `<option value="${esc(x.id)}" ${x.id === set.id ? 'selected' : ''}>${esc(x.name)}${x.station === st.id ? ' (this question)' : ''}</option>`).join('')}</select></label></div>
+        <p class="hint">One sentence per line with its judgement: <b>*</b> unacceptable, <b>?</b> odd, <b>??</b> very odd, <b>#</b> odd meaning (no space: #पत्थर…), <b>%</b> speakers differ.
+          A line starting with <b>#&nbsp;</b> is a heading and <b>//</b> starts a comment. Run it to see where a method over- or undergenerates.</p>
+        <textarea id="wz-text" rows="10" spellcheck="false" lang="hi">${esc(set.text)}</textarea>
+        <div class="row method-actions">
+          <label class="inline">Test with <select id="wz-method">${METHODS.map(([id, name]) =>
+            `<option value="${id}" ${id === data.method ? 'selected' : ''}>${esc(name)}</option>`).join('')}</select></label>
+          <button class="btn primary" id="wz-run">Run</button>
+          ${set.station === st.id && st.evidence && set.text !== st.evidence ? '<button class="btn small" id="wz-reset">Start again from the evidence</button>' : ''}
+          ${set.station ? '' : '<button class="btn small danger" id="wz-delete">Delete this data set</button>'}
+        </div>
+        <div id="wz-results" hidden></div>
+      </section>` : ''}
 
       <div class="row between wz-nav">
         <button class="btn small" id="wz-prev" ${index ? '' : 'disabled'}>← ${index ? esc(STATIONS[index - 1].title) : 'Previous'}</button>
@@ -846,25 +865,40 @@
     el.querySelectorAll('[data-concept]').forEach((b) => { b.onclick = () => open('concepts', b.dataset.concept); });
     el.querySelector('#wz-prev').onclick = () => index && go(STATIONS[index - 1].id);
     el.querySelector('#wz-next').onclick = () => index < STATIONS.length - 1 && go(STATIONS[index + 1].id);
-    const add = el.querySelector('#wz-add');
-    if (add) {
-      // "# Heading" lines are headings in the Workbench too; "#word" is an odd-meaning mark.
-      add.onclick = () => addToSet(data, st.title, st.evidence);
-    }
+    const test = el.querySelector('.wz-test');
+    if (!test) return;
+    const $ = (q) => test.querySelector(q);
     const keep = () => {
-      state.notes[st.id] = { status: el.querySelector('#wz-status').value, view: el.querySelector('#wz-view').value.slice(0, 20000),
-        found: el.querySelector('#wz-found').value.slice(0, 20000) };
+      set.text = $('#wz-text').value.slice(0, 50000);
+      data.method = $('#wz-method').value;
       save(data);
     };
-    let timer = 0;
-    el.querySelector('#wz-status').onchange = () => { keep(); render(el, lab); };
-    ['#wz-view', '#wz-found'].forEach((sel) => {
-      el.querySelector(sel).oninput = () => {
-        clearTimeout(timer);
-        timer = setTimeout(keep, 400);
+    $('#wz-text').oninput = keep;
+    $('#wz-method').onchange = keep;
+    $('#wz-set').onchange = (e) => {
+      keep();
+      data.current = e.target.value;
+      save(data);
+      render(el, lab);
+    };
+    $('#wz-run').onclick = () => {
+      keep();
+      const results = $('#wz-results');
+      results.hidden = false;
+      run(results, set.text, data.method);
+    };
+    const reset = $('#wz-reset');
+    if (reset) reset.onclick = () => { set.text = st.evidence; save(data); render(el, lab); };
+    const del = $('#wz-delete');
+    if (del) {
+      del.onclick = () => {
+        if (!window.confirm(`Delete the data set “${set.name}”? This cannot be undone (unless you exported the Lab).`)) return;
+        data.sets = data.sets.filter((x) => x !== set);
+        data.current = own.id;
+        save(data);
+        render(el, lab);
       };
-      el.querySelector(sel).onblur = keep;
-    });
+    }
   }
 
   HT.whatzit = { render, STATIONS, PHASES };

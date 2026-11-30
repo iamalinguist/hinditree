@@ -292,7 +292,7 @@ test('demonstratives: DET before a noun, a third-person pronoun alone', () => {
 
 // Hindi Lab: judgement marks
 global.localStorage = { getItem: () => null, setItem: () => {} };
-for (const file of ['studio', 'pages', 'concepts', 'whatzit', 'lab']) require(path.join(__dirname, '..', 'docs', 'js', `${file}.js`));
+for (const file of ['studio', 'pages', 'concepts', 'whatzit', 'compare', 'lab']) require(path.join(__dirname, '..', 'docs', 'js', `${file}.js`));
 test('Lab: judgement marks and headings are read', () => {
   const rows = globalThis.HT.labLines('# Heading\n#पत्थर ने रोटी खाई\n% मैंने बोला\n?? क\n* ख // note\nOK ग');
   assert.deepEqual(rows.map((r) => r.heading || `${r.judgement}${r.sentence}`), ['Heading', '#पत्थर ने रोटी खाई', '%मैंने बोला', '??क', '*ख', '✓ग']);
@@ -308,6 +308,15 @@ test('Concepts: unique terms, valid areas, links to existing Whatzit? questions'
     assert.equal((c.text.match(/\*\*/g) || []).length % 2, 0, `${c.id}: unbalanced **`);
     assert.equal((c.why.match(/\*\*/g) || []).length % 2, 0, `${c.id}: unbalanced ** in why`);
     c.see.forEach((id) => assert.ok(stations.has(id), `${c.id} → ${id}`));
+  }
+});
+test('Compare: every English tree reads and every Hindi sentence gets a Method 1 tree', () => {
+  const { PAIRS } = globalThis.HT.compare;
+  assert.equal(new Set(PAIRS.map((p) => p.id)).size, PAIRS.length);
+  for (const p of PAIRS) {
+    const en = globalThis.HT.tree.fromBracket(p.tree);
+    assert.equal(globalThis.HT.tree.text(en).replace(/\?$/, ''), p.en.replace(/\?$/, ''), p.id);
+    assert.ok(globalThis.HT.studio.treesFor(p.hi).length, `${p.id}: ${p.hi}`);
   }
 });
 test('Whatzit?: stations are complete and their evidence reads as Lab lines', () => {

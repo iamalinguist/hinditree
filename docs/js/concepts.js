@@ -247,7 +247,7 @@
       '**Check that only one thing changes.** The only difference is खाई against खाया. Speakers accept one and reject the other, so the verb must agree with रोटी (feminine), not with राम.',
       ['machines', 'judgements'], 'Warstadt and others (2020), BLiMP'],
     ['overgeneration', 'method', 'Over- and undergeneration', '',
-      'A grammar **overgenerates** if it **accepts sentences speakers reject**, and **undergenerates** if it **rejects sentences they accept**.\n\nThe Workbench reports both.',
+      'A grammar **overgenerates** if it **accepts sentences speakers reject**, and **undergenerates** if it **rejects sentences they accept**.\n\n“Test the data” in each Whatzit? question reports both.',
       'Overgeneration: accepts * राम आती है\nUndergeneration: rejects वह गाता हुआ चला गया',
       '**Compare the grammar\'s verdict with speakers\' judgements.** राम आती है gets a tree from Method 1, which checks no agreement, but speakers reject it: overgeneration. वह गाता हुआ चला गया is fine for speakers but gets no tree: undergeneration.',
       ['judgements', 'synthesis'], ''],

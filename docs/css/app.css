@@ -44,7 +44,9 @@ textarea { width: 100%; resize: vertical; }
 .sidebar .credit { margin: 10px 4px 0; padding-top: 8px; border-top: 1px solid var(--line); font: 10.5px/1.5 var(--sans); color: var(--muted, #667); opacity: .85; }
 .sidebar .credit a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
 .sidebar .credit a:hover { color: var(--brand); }
-.lab-gate { max-width: 460px; }
+.lab-gate { max-width: 460px; margin: 48px auto; text-align: center; }
+.lab-gate form { justify-content: center; }
+.lab-backup { justify-content: flex-end; gap: 8px; margin: -4px 0 10px; }
 .lab-gate form { display: flex; gap: 8px; margin-top: 10px; }
 .lab-gate input { flex: 1; min-width: 0; }
 .lab-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; align-items: start; }
@@ -415,3 +417,19 @@ dialog .row { margin-top: 10px; }
 .concept-see { font-size: 13px; color: var(--muted); }
 button.link { border: 0; background: none; padding: 0; color: var(--brand); text-decoration: underline; text-underline-offset: 2px; cursor: pointer; font: inherit; }
 .concept-form input, .concept-form select { padding: 7px 10px; border: 1px solid var(--line); border-radius: 8px; font: 14px var(--sans); }
+
+/* Hindi Lab, Compare: English and Hindi trees side by side, with the list of pairs */
+.compare-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(200px, 260px); gap: 12px; align-items: start; }
+.compare-grid .card { margin-bottom: 0; }
+.compare-tree { overflow-x: auto; min-height: 120px; }
+.compare-tree svg { max-width: 100%; height: auto; }
+.compare-edit textarea { width: 100%; box-sizing: border-box; font: 13px/1.5 var(--mono, monospace); }
+.compare-hi input { flex: 1 1 160px; min-width: 0; padding: 6px 10px; border: 1px solid var(--line); border-radius: 8px; font: 16px var(--deva, inherit); }
+.compare-list h3 { margin: 12px 0 4px; font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
+.compare-list ul { list-style: none; margin: 0; padding: 0; }
+.compare-list li { margin: 3px 0; line-height: 1.4; }
+.compare-list li span { display: block; color: var(--muted); font-size: 13px; }
+.compare-list .link.on { font-weight: 700; }
+.compare-note { margin-top: 12px; }
+@media (max-width: 1100px) { .compare-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .compare-list { grid-column: 1 / -1; } }
+@media (max-width: 720px) { .compare-grid { grid-template-columns: minmax(0, 1fr); } }
