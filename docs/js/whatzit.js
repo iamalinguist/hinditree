@@ -3,7 +3,7 @@
  * syntax. Each station gives competing hypotheses, the Hindi evidence that
  * decides between them, how the argument goes, readings, and what HindiTree
  * can do for it. The reader's status and positions are kept with the Lab
- * data (in this browser, and in Export Lab).
+ * data (in this browser).
  *
  * References are given as author, year and title so they can be found. Check
  * each one before citing it.
@@ -765,7 +765,7 @@
   /** Draws the tab. lab gives { data, save, open, run, newId, METHODS }. */
   function render(el, lab) {
     const { data, save, open, run, newId, METHODS } = lab;
-    // Earlier notes ({ status, view, found }) are kept in the data and in Export, but no longer shown.
+    // Earlier notes ({ status, view, found }) are kept in the data, but no longer shown.
     const state = data.whatzit || (data.whatzit = { open: STATIONS[0].id, notes: {} });
     if (!STATIONS.some((x) => x.id === state.open)) state.open = STATIONS[0].id;
     const index = STATIONS.findIndex((x) => x.id === state.open);
@@ -892,7 +892,7 @@
     const del = $('#wz-delete');
     if (del) {
       del.onclick = () => {
-        if (!window.confirm(`Delete the data set “${set.name}”? This cannot be undone (unless you exported the Lab).`)) return;
+        if (!window.confirm(`Delete the data set “${set.name}”? This cannot be undone.`)) return;
         data.sets = data.sets.filter((x) => x !== set);
         data.current = own.id;
         save(data);

@@ -11,14 +11,13 @@
  *   Whatzit?      research questions on Hindi syntax (whatzit.js); each
  *                 question tests its data set against a method (over- and
  *                 undergeneration) with run() below
- * Export and Import sit under the tabs and cover the whole Lab.
  *
  * The password only marks the Lab as a space for invited students. It is
  * checked in the browser, so it does not protect anything.
  */
 (function (HT) {
   'use strict';
-  const { esc, store, toast, download } = HT.util;
+  const { esc, store, toast } = HT.util;
 
   const METHODS = [['thomas', 'Method 1: Thomas, adapted to Hindi'], ['xbar', 'Method 4: X-Bar Theory'], ['custom', 'Method 3: My Grammar']];
   const STARTER = {
@@ -73,7 +72,7 @@ Problems and counterexamples:
     if (!TABS.some(([id]) => id === data.tab)) data.tab = TABS[0][0];
     return data;
   }
-  const save = (data) => store.set('lab', data) || toast('The browser could not save. Export the Lab to keep your work.');
+  const save = (data) => store.set('lab', data) || toast('The browser could not save your work.');
   const currentSet = (data) => data.sets.find((x) => x.id === data.current) || data.sets[0];
 
   /*
@@ -143,11 +142,7 @@ Problems and counterexamples:
     el.innerHTML = `<div class="lab">
       <nav class="lab-tabs" role="tablist" aria-label="Hindi Lab">${TABS.map(([id, name], i) =>
         `<button role="tab" data-tab="${id}" aria-selected="${id === data.tab}" class="${id === data.tab ? 'on' : ''}"><span class="lab-step">${i + 1}</span> ${esc(name)}</button>`).join('')}</nav>
-      ${data.tab === 'compare' ? '' : `<div class="row lab-backup"><span class="hint">Everything stays in this browser.</span>
-        <button class="btn small" id="lab-export">Export Lab</button>
-        <label class="btn small file">Import<input id="lab-import" type="file" accept=".json,application/json"></label></div>`}
       <div id="lab-panel" role="tabpanel"></div></div>`;
-    if (data.tab !== 'compare') backup(el, data, refresh);
     el.querySelectorAll('[data-tab]').forEach((b) => {
       b.onclick = () => {
         data.tab = b.dataset.tab;
@@ -167,59 +162,6 @@ Problems and counterexamples:
     else if (data.tab === 'concepts') HT.concepts.render(panel, { data, save, open });
     else lesson(panel, data, LESSONS[data.tab]);
     return undefined;
-  }
-
-  // Export and Import: the whole Lab as one JSON file.
-  function backup(el, data, refresh) {
-    const $ = (q) => el.querySelector(q);
-    $('#lab-export').onclick = () => {
-      download('hindi-lab.json', new Blob([JSON.stringify({ app: 'hinditree-lab', version: 2, sets: data.sets, corpus: data.corpus, ...(data.whatzit ? { whatzit: data.whatzit } : {}), ...(data.concepts && data.concepts.mine && data.concepts.mine.length ? { concepts: data.concepts.mine } : {}) }, null, 2)], { type: 'application/json' }));
-    };
-    $('#lab-import').onchange = async (e) => {
-      try {
-        const file = e.target.files[0];
-        if (!file) return;
-        const incoming = JSON.parse(await file.text());
-        if (!Array.isArray(incoming.sets)) throw new Error('This file is not a Hindi Lab export.');
-        const sets = incoming.sets.slice(0, 200).map((x) => ({
-          id: newId(), name: String(x.name || 'Imported').slice(0, 80),
-          text: String(x.text || '').slice(0, 50000), notes: String(x.notes || '').slice(0, 50000),
-          // A Whatzit? question's data set stays linked to it, unless one is already here.
-          ...(typeof x.station === 'string' && !data.sets.some((y) => y.station === x.station) ? { station: x.station.slice(0, 40) } : {}),
-        }));
-        const items = Array.isArray(incoming.corpus) ? incoming.corpus.slice(0, 5000).map((x) => ({
-          id: newId(), text: String(x.text || '').slice(0, 600), source: String(x.source || '').slice(0, 120),
-        })).filter((x) => x.text) : [];
-        // Research notes from Whatzit?: notes in the file fill in stations that have none here.
-        if (incoming.whatzit && typeof incoming.whatzit.notes === 'object' && incoming.whatzit.notes) {
-          const notes = (data.whatzit = data.whatzit || { notes: {} }).notes = data.whatzit.notes || {};
-          Object.entries(incoming.whatzit.notes).slice(0, 100).forEach(([id, n]) => {
-            if (!notes[id] && n && typeof n === 'object') {
-              notes[id] = { status: String(n.status || '').slice(0, 20), view: String(n.view || '').slice(0, 20000), found: String(n.found || '').slice(0, 20000) };
-            }
-          });
-        }
-        // Your own Concepts terms: added unless one with the same name exists.
-        if (Array.isArray(incoming.concepts)) {
-          const own = (data.concepts = data.concepts || { mine: [] }).mine = data.concepts.mine || [];
-          incoming.concepts.slice(0, 500).forEach((c) => {
-            const term = String((c && c.term) || '').slice(0, 120);
-            if (term && !own.some((x) => x.term === term)) {
-              own.push({ id: `mine-${newId()}`, term, hi: String(c.hi || '').slice(0, 120), area: ['word', 'sentence', 'meaning', 'change', 'method'].includes(c.area) ? c.area : 'word',
-                text: String(c.text || '').slice(0, 5000), examples: String(c.examples || '').slice(0, 5000), why: String(c.why || '').slice(0, 5000) });
-            }
-          });
-        }
-        data.sets.push(...sets);
-        data.corpus.push(...items);
-        data.current = sets[0] ? sets[0].id : data.current;
-        save(data);
-        refresh();
-        toast(`Imported ${sets.length} data sets and ${items.length} corpus sentences.`);
-      } catch (error) {
-        toast(`Import failed: ${error.message}`);
-      }
-    };
   }
 
   /** Tests each judged line against a method and shows the result in `results`. */

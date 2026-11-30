@@ -46,7 +46,6 @@ textarea { width: 100%; resize: vertical; }
 .sidebar .credit a:hover { color: var(--brand); }
 .lab-gate { max-width: 460px; margin: 48px auto; text-align: center; }
 .lab-gate form { justify-content: center; }
-.lab-backup { justify-content: flex-end; gap: 8px; margin: -4px 0 10px; }
 .lab-gate form { display: flex; gap: 8px; margin-top: 10px; }
 .lab-gate input { flex: 1; min-width: 0; }
 .lab-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; align-items: start; }

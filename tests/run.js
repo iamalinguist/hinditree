@@ -311,11 +311,12 @@ test('Concepts: unique terms, valid areas, links to existing Whatzit? questions'
   }
 });
 test('Compare: every English tree reads and every Hindi sentence gets a Method 1 tree', () => {
-  const { PAIRS } = globalThis.HT.compare;
+  const { PAIRS, BEYOND } = globalThis.HT.compare;
+  BEYOND.forEach(([, id]) => assert.ok(PAIRS.some((p) => p.id === id), id));
   assert.equal(new Set(PAIRS.map((p) => p.id)).size, PAIRS.length);
   for (const p of PAIRS) {
     const en = globalThis.HT.tree.fromBracket(p.tree);
-    assert.equal(globalThis.HT.tree.text(en).replace(/[?,]/g, ''), p.en.replace(/[?,]/g, ''), p.id);
+    assert.equal(globalThis.HT.tree.text(en).replace(/ ’s/g, '’s').replace(/[?,]/g, ''), p.en.replace(/[?,]/g, ''), p.id);
     assert.ok(globalThis.HT.studio.treesFor(p.hi).length, `${p.id}: ${p.hi}`);
   }
 });

@@ -1,8 +1,7 @@
 /*
  * Hindi Lab, Concepts tab: linguistic terms explained with Hindi data.
  * Each entry links to the Whatzit? questions where it matters. The reader can
- * add their own entries, which are kept with the Lab data (in this browser,
- * and in Export Lab).
+ * add their own entries, which are kept with the Lab data (in this browser).
  *
  * In the explanation and "How we know", **word** is shown in bold and a blank
  * line starts a new paragraph.
@@ -143,6 +142,11 @@
       'खाना खाकर वह गया (before)\nवह गाते हुए गई (during)\nखाना खाकर वह गया, but * किताब ले वह आया',
       '**No tense**: खाकर stays the same whether the main verb is गया, जाएगा or जाता है, so its time comes from the main verb. **A clause of its own**: the subject can come between it and the main verb (खाना खाकर वह गया), which is impossible inside a compound verb (* किताब ले वह आया).',
       ['converbs'], 'Haspelmath (1995), The converb as a cross-linguistically valid category'],
+    ['participle', 'word', 'Participle', 'कृदंत',
+      'A **participle** is a **non-finite verb form that behaves like an adjective**: it **agrees** with a noun and can **modify** it, but keeps the verb\'s objects and adverbs.\n\nHindi has two: the **imperfective participle** in -ता (खाता, खाती, खाते) and the **perfective participle** in -आ/-या (खाया, खाई, खाए). Both build the verb group (खाता है, खाया था). With हुआ added they modify nouns (बहता हुआ पानी, लिखी हुई चिट्ठी), and in the oblique they make adverbial clauses (गाते हुए).\n\nEnglish has the **present participle** (-ing, after progressive be) and the **past participle** (-en, after perfect have and passive be), as Thomas draws them. Unlike Hindi participles, English ones **never agree**.',
+      'लड़का खाता है / लड़की खाती है / लड़के खाते हैं\nबहता हुआ पानी (flowing water)\nलिखी हुई चिट्ठी (a written letter)\nवह गाते हुए आया (he came singing)\nथका हुआ आदमी (a tired man)',
+      '**Agreement**: खाता changes to खाती and खाते exactly as the adjective अच्छा changes to अच्छी and अच्छे, so the form is adjectival. **Modification**: it can stand before a noun with हुआ, like an adjective (बहता हुआ पानी, ठंडा पानी). **No tense**: खाता means the same time in खाता है and खाता था; the tense comes from the auxiliary. **Compare the converb**: खाकर never agrees (लड़की खाकर गई, not *खाकरी), so it is a converb, not a participle.',
+      ['ta', 'raha', 'converbs'], 'Kachru (2006), Hindi; Haspelmath (1994), Passive participles across languages'],
     // Meaning
     ['aspect', 'meaning', 'Aspect and tense', 'पक्ष और काल',
       '**Tense** places an event **in time** (past, present, future). **Aspect** says **how the event is viewed**: as a whole, in progress, as a habit.\n\nHindi marks **aspect on the verb** (-ता, रहा, -या) and **tense on the auxiliary** (है, था).',
