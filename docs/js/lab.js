@@ -143,11 +143,11 @@ Problems and counterexamples:
     el.innerHTML = `<div class="lab">
       <nav class="lab-tabs" role="tablist" aria-label="Hindi Lab">${TABS.map(([id, name], i) =>
         `<button role="tab" data-tab="${id}" aria-selected="${id === data.tab}" class="${id === data.tab ? 'on' : ''}"><span class="lab-step">${i + 1}</span> ${esc(name)}</button>`).join('')}</nav>
-      <div class="row lab-backup"><span class="hint">Everything stays in this browser.</span>
+      ${data.tab === 'compare' ? '' : `<div class="row lab-backup"><span class="hint">Everything stays in this browser.</span>
         <button class="btn small" id="lab-export">Export Lab</button>
-        <label class="btn small file">Import<input id="lab-import" type="file" accept=".json,application/json"></label></div>
+        <label class="btn small file">Import<input id="lab-import" type="file" accept=".json,application/json"></label></div>`}
       <div id="lab-panel" role="tabpanel"></div></div>`;
-    backup(el, data, refresh);
+    if (data.tab !== 'compare') backup(el, data, refresh);
     el.querySelectorAll('[data-tab]').forEach((b) => {
       b.onclick = () => {
         data.tab = b.dataset.tab;

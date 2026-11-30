@@ -97,9 +97,197 @@
       '[S [NP=S [PRO I]] [VP [Vgp.intens [AUX [TENSE (past)]] [V.intens felt]] [AP=sC [A hungry]]]]',
       'मुझे भूख लगी',
       'English I is an ordinary subject. Hindi मुझे is dative (an experiencer), and the verb agrees with भूख ("hunger"), a noun where English uses an adjective.'],
+    ['Nouns and determiners', 'boys-came', 'The boys came',
+      '[S [NP=S [DET The] [N boys]] [VP [Vgp.intrans [AUX [TENSE (past)]] [V.intrans came]]]]',
+      'लड़के आए',
+      'Both languages mark the plural on the noun (boy-s, लड़का → लड़के). Only Hindi marks it again on the verb: आया becomes आए.'],
+    ['Nouns and determiners', 'these-books', 'These books are good',
+      '[S [NP=S [DET These] [N books]] [VP [Vgp.intens [AUX [TENSE (pres)]] [V.intens are]] [AP=sC [A good]]]]',
+      'ये किताबें अच्छी हैं',
+      'Hindi shows number on ये, किताबें and हैं, and the adjective अच्छी agrees in gender. English shows number on these, books and are, but never on good.'],
+    ['Nouns and determiners', 'two-boys', 'Two boys came',
+      '[S [NP=S [AP [A Two]] [N boys]] [VP [Vgp.intrans [AUX [TENSE (past)]] [V.intrans came]]]]',
+      'दो लड़के आए',
+      'Method 1 draws the numeral दो as an adjective, and the English tree follows it. Is a numeral a DET or an A? Test it: can it follow a determiner (ये दो लड़के, these two boys)?'],
+    ['Nouns and determiners', 'some-people', 'Some people came',
+      '[S [NP=S [DET Some] [N people]] [VP [Vgp.intrans [AUX [TENSE (past)]] [V.intrans came]]]]',
+      'कुछ लोग आए',
+      'कुछ and some are both quantifying determiners. लोग, like people, is plural in meaning without a plural ending.'],
+    ['Possessives', 'my-brother', 'My brother is a doctor',
+      '[S [NP=S [DET My] [N brother]] [VP [Vgp.intens [AUX [TENSE (pres)]] [V.intens is]] [NP=sC [DET a] [N doctor]]]]',
+      'मेरा भाई डॉक्टर है',
+      'English needs a before doctor; Hindi needs nothing. मेरा agrees with the noun it goes with (मेरा भाई, मेरी बहन), not with the speaker; my never changes.'],
+    ['Possessives', 'rams-house', 'Ram’s house is big',
+      '[S [NP=S [DET Ram’s] [N house]] [VP [Vgp.intens [AUX [TENSE (pres)]] [V.intens is]] [AP=sC [A big]]]]',
+      'राम का घर बड़ा है',
+      'English ’s and Hindi का both follow the possessor, so here the orders match. But का agrees with the possessed noun (राम की किताब), and Method 1 draws it as POSS inside DET.'],
+    ['Pronouns', 'saw-me', 'He saw me',
+      '[S [NP=S [PRO He]] [VP [Vgp.trans [AUX [TENSE (past)]] [V.trans saw]] [NP=dO [PRO me]]]]',
+      'उसने मुझे देखा',
+      'Pronouns keep case in both languages (I/me, मैं/मुझे). Hindi has an ergative form too: उसने is उस + ने, used because देखा is perfective and transitive.'],
+    ['Pronouns', 'we-go-home', 'We will go home',
+      '[S [NP=S [PRO We]] [VP [Vgp.intrans [AUX [TENSE (pres)] [MOD will]] [V.intrans go]] [AdvP=A [Adv home]]]]',
+      'हम घर जाएँगे',
+      'The verb जाएँगे carries person, number and future in one word, where English uses will + go. In some varieties हम also means "I".'],
+    ['Verbs: intransitive', 'girl-laughed', 'The girl laughed',
+      '[S [NP=S [DET The] [N girl]] [VP [Vgp.intrans [AUX [TENSE (past)]] [V.intrans laughed]]]]',
+      'लड़की हँसी',
+      'हँसी is feminine to agree with लड़की (लड़का हँसा); English -ed is the same for every subject. Intransitive subjects take no ने, even in the perfective.'],
+    ['Verbs: intransitive', 'came-yesterday', 'Ram came yesterday',
+      '[S [NP=S [N Ram]] [VP [Vgp.intrans [AUX [TENSE (past)]] [V.intrans came]] [AdvP=A [Adv yesterday]]]]',
+      'राम कल आया',
+      'कल means both "yesterday" and "tomorrow"; the tense of the verb decides (राम कल आएगा, "Ram will come tomorrow").'],
+    ['Verbs: ditransitive', 'wrote-letter', 'Sita wrote Ram a letter',
+      '[S [NP=S [N Sita]] [VP [Vgp.ditrans [AUX [TENSE (past)]] [V.ditrans wrote]] [NP=iO [N Ram]] [NP=dO [DET a] [N letter]]]]',
+      'सीता ने राम को पत्र लिखा',
+      'Three NPs, three markings in Hindi: ने, को and nothing. In English only the order tells you who received the letter.'],
+    ['Auxiliaries', 'was-eating', 'Ram was eating food',
+      '[S [NP=S [N Ram]] [VP [Vgp.trans [AUX [TENSE (past)] [PROG was]] [V.trans eating]] [NP=dO [N food]]]]',
+      'राम खाना खा रहा था',
+      'English puts the past on be (was); Hindi puts it on the last word, था. There is no ने, because the verb is not perfective.'],
+    ['Auxiliaries', 'already-eaten', 'Ram has already eaten the apple',
+      '[S [NP=S [N Ram]] [VP [Vgp.trans [AUX [TENSE (pres)] [PERF has]] [AdvP=A [Adv already]] [V.trans eaten]] [NP=dO [DET the] [N apple]]]]',
+      'राम सेब खा चुका है',
+      'Hindi has a verb for "already": चुकना after the bare stem. Unlike perfective खाया, खा चुका does not bring ने (*राम ने सेब खा चुका है).'],
+    ['Auxiliaries', 'ate-up', 'Ram ate up the apple',
+      '[S [NP=S [N Ram]] [VP [Vgp.trans [AUX [TENSE (past)]] [V.trans ate] [PRT up]] [NP=dO [DET the] [N apple]]]]',
+      'राम सेब खा गया',
+      'A compound verb: गया adds completion, as up does in ate up. The second verb decides ने: खा गया takes none, खा लिया does (राम ने सेब खा लिया).'],
+    ['Modality', 'want-to-go', 'I want to go',
+      '[S [NP=S [PRO I]] [VP [Vgp.trans [AUX [TENSE (pres)]] [V.trans want]] [S2=dO [VP [Vgp.intrans [INF to] [V.intrans go]]]]]]',
+      'मैं जाना चाहता हूँ',
+      'English to go and Hindi जाना are both non-finite clauses acting as the object of want / चाहना. The Hindi one comes before the verb, like any object.'],
+    ['Modality', 'has-to-go', 'Ram has to go',
+      '[S [NP=S [N Ram]] [VP [Vgp.trans [AUX [TENSE (pres)]] [V.trans has]] [S2=dO [VP [Vgp.intrans [INF to] [V.intrans go]]]]]]',
+      'राम को जाना है',
+      'English Ram is an ordinary nominative subject; Hindi marks him with dative को. Is राम को still the subject? The subject tests (reflexive अपना, control) say yes.'],
+    ['Negation', 'did-not-come', 'Ram did not come',
+      '[S [NP=S [N Ram]] [VP [Vgp.intrans [AUX [TENSE (past)] [DO did]] [NEG not] [V.intrans come]]]]',
+      'राम नहीं आया',
+      'English needs did; Hindi नहीं goes straight before the verb, which keeps its past form.'],
+    ['Imperatives', 'go', 'Go',
+      '[S [NP=S ∅] [VP [Vgp.intrans [V.intrans Go]]]]',
+      'जाओ',
+      'Both languages leave the subject unsaid. Hindi has three imperatives by politeness, जा, जाओ, जाइए; English has one.'],
+    ['Imperatives', 'please-sit', 'Please sit',
+      '[S [NP=S ∅] [VP [Vgp.intrans [part Please] [V.intrans sit]]]]',
+      'बैठिए',
+      'English adds a word (please) for politeness; Hindi changes the verb ending (बैठो → बैठिए).'],
+    ['Imperatives', 'do-not-go', 'Do not go',
+      '[S [NP=S ∅] [VP [Vgp.intrans [AUX [DO Do]] [NEG not] [V.intrans go]]]]',
+      'मत जाओ',
+      'Hindi has its own negative for commands, मत, not नहीं. English uses do-support even here.'],
+    ['Questions', 'will-you-come', 'Will you come?',
+      '[S [AUX [TENSE (pres)] [MOD Will]] [NP=S [PRO you]] [VP [Vgp.intrans [V.intrans come]]]]',
+      'क्या तुम आओगे',
+      'English inverts will and you. Hindi has no auxiliary to invert (the future is a suffix), so it uses क्या.'],
+    ['Questions', 'what-eat', 'What does Ram eat?',
+      '[S [NP=dO [PRO What]] [AUX [TENSE (pres)] [DO does]] [NP=S [N Ram]] [VP [Vgp.trans [V.trans eat]]]]',
+      'राम क्या खाता है',
+      'English moves the question word to the front (wh-movement). Hindi leaves क्या where the object goes (wh-in-situ). The same क्या is the yes/no particle when it comes first.'],
+    ['Questions', 'where-going', 'Where are you going?',
+      '[S [AdvP=A [Adv Where]] [AUX [TENSE (pres)] [PROG are]] [NP=S [PRO you]] [VP [Vgp.intrans [V.intrans going]]]]',
+      'तुम कहाँ जा रहे हो',
+      'Again in situ: कहाँ sits where an adverb of place sits (तुम घर जा रहे हो).'],
+    ['Questions', 'who-ate', 'Who ate?',
+      '[S [NP=S [PRO Who]] [VP [Vgp.trans [AUX [TENSE (past)]] [V.trans ate]]]]',
+      'किसने खाया',
+      'The question word takes case like any subject: किसने is किस + ने. The object is unsaid, and Method 1 draws it as pro.'],
+    ['Adjectives and adverbs', 'slowly', 'He walks slowly',
+      '[S [NP=S [PRO He]] [VP [Vgp.intrans [AUX [TENSE (pres)]] [V.intrans walks]] [AdvP=A [Adv slowly]]]]',
+      'वह धीरे धीरे चलता है',
+      'Hindi often repeats the adverb (धीरे धीरे). Method 1 draws two AdvPs. Is the reduplicated form one constituent or two?'],
+    ['Adjectives and adverbs', 'taller', 'Ram is taller than Sita',
+      '[S [NP=S [N Ram]] [VP [Vgp.intens [AUX [TENSE (pres)]] [V.intens is]] [AP=sC [A taller] [PP [P than] [NP [N Sita]]]]]]',
+      'राम सीता से लंबा है',
+      'Hindi has no comparative ending: लंबा stays लंबा, and से marks the standard. The English than-phrase sits inside the AP; Method 1 makes सीता से a separate PP.'],
+    ['Prepositions and postpositions', 'in-house', 'Ram is in the house',
+      '[S [NP=S [N Ram]] [VP [Vgp.intens [AUX [TENSE (pres)]] [V.intens is]] [PP=sC [P in] [NP [DET the] [N house]]]]]',
+      'राम घर में है',
+      'में follows its NP, and puts the noun in the oblique (कमरा → कमरे में). English prepositions never change the noun.'],
+    ['Prepositions and postpositions', 'from-delhi', 'Ram came from Delhi',
+      '[S [NP=S [N Ram]] [VP [Vgp.intrans [AUX [TENSE (past)]] [V.intrans came]] [PP=A [P from] [NP [N Delhi]]]]]',
+      'राम दिल्ली से आया',
+      'से is "from" here. The PP is an adverbial in both languages.'],
+    ['Prepositions and postpositions', 'with-knife', 'Ram cuts fruit with a knife',
+      '[S [NP=S [N Ram]] [VP [Vgp.trans [AUX [TENSE (pres)]] [V.trans cuts]] [NP=dO [N fruit]] [PP=A [P with] [NP [DET a] [N knife]]]]]',
+      'राम चाकू से फल काटता है',
+      'से is also "with" (instrument) and "than" (comparison): one Hindi postposition for three English prepositions. Hindi puts the PP before the object here; both orders are possible.'],
+    ['Prepositions and postpositions', 'with-sita', 'Ram went with Sita',
+      '[S [NP=S [N Ram]] [VP [Vgp.intrans [AUX [TENSE (past)]] [V.intrans went]] [PP=A [P with] [NP [N Sita]]]]]',
+      'राम सीता के साथ गया',
+      'के साथ is a complex postposition: genitive के plus साथ ("company"). Method 1 treats it as one P.'],
+    ['Coordination', 'ram-and-sita', 'Ram and Sita came',
+      '[S [NP=S [NP [N Ram]] [coord and] [NP [N Sita]]] [VP [Vgp.intrans [AUX [TENSE (past)]] [V.intrans came]]]]',
+      'राम और सीता आए',
+      'Coordinated NPs make a plural subject in both languages, so the Hindi verb is plural आए.'],
+    ['Clauses', 'came-and-slept', 'Ram came home and slept',
+      '[S [NP=S [N Ram]] [VP [VP [Vgp.intrans [AUX [TENSE (past)]] [V.intrans came]] [AdvP=A [Adv home]]] [coord and] [VP [Vgp.intrans [AUX [TENSE (past)]] [V.intrans slept]]]]]',
+      'राम घर आकर सो गया',
+      'English coordinates two finite VPs. Hindi uses a converb (आकर), and only the last verb carries tense. See Whatzit? on converbs.'],
+    ['Clauses', 'boy-who-came', 'The boy who came is my brother',
+      '[S [NP=S [DET The] [N boy] [S2 [NP=S [PRO who]] [VP [Vgp.intrans [AUX [TENSE (past)]] [V.intrans came]]]]] [VP [Vgp.intens [AUX [TENSE (pres)]] [V.intens is]] [NP=sC [DET my] [N brother]]]]',
+      'जो लड़का आया वह मेरा भाई है',
+      'English puts the relative clause inside the NP, after the noun. Hindi uses a correlative: the जो-clause comes first and वह picks it up in the main clause.'],
+    ['Clauses', 'if-you-come', 'If you come, I will go',
+      '[S [S2=A [sub If] [S [NP=S [PRO you]] [VP [Vgp.intrans [AUX [TENSE (pres)]] [V.intrans come]]]]] [NP=S [PRO I]] [VP [Vgp.intrans [AUX [TENSE (pres)] [MOD will]] [V.intrans go]]]]',
+      'अगर तुम आओ तो मैं जाऊँगा',
+      'Hindi pairs अगर with तो ("then"), another correlative. The verb of the if-clause is subjunctive (आओ).'],
   ].map(([group, id, en, tree, hi, note]) => ({ group, id, en, tree, hi, note }));
 
-  const GROUPS = [...new Set(PAIRS.map((p) => p.group))];
+  const GROUPS = ['Nouns and determiners', 'Possessives', 'Pronouns', 'Verbs: intransitive', 'Verbs: transitive',
+    'Verbs: ditransitive', 'Copula', 'Auxiliaries', 'Modality', 'Negation', 'Imperatives', 'Questions',
+    'Adjectives and adverbs', 'Prepositions and postpositions', 'Coordination', 'Clauses'];
+
+  // What Hindi does that English does not: [feature, statement, [Hindi, English] examples].
+  // Not drawn; each is a starting point for a Whatzit? question.
+  const FEATURES = [
+    ['The experiencer comes first, in the dative',
+      'English nearly always builds the sentence around a nominative subject who "is" or "does" something. Hindi often puts the person who feels or knows in the dative and lets the state itself (hunger, fever, knowledge) be what the verb agrees with. The nominative version exists (मैं भूखा हूँ) but is less usual.',
+      [['मुझे (मुझको) भूख लगी है', 'I am hungry'], ['मुझे बुखार है', 'I have a fever'], ['मुझे राम पसंद है', 'I like Ram'], ['मुझे पता है', 'I know']]],
+    ['No verb "have" for possession',
+      'Hindi says what is near or belongs to someone, with a postposition and the verb "be".',
+      [['मेरे पास किताब है', 'I have a book'], ['राम के दो भाई हैं', 'Ram has two brothers']]],
+    ['Ergative ने in the perfective',
+      'A transitive subject takes ने only when the verb is perfective. English subjects never change with aspect.',
+      [['राम सेब खाता है', 'Ram eats an apple'], ['राम ने सेब खाया', 'Ram ate an apple']]],
+    ['The verb can agree with the object',
+      'When the subject has ने, the verb agrees with an unmarked object, not the subject.',
+      [['राम ने रोटी खाई', 'Ram ate bread (खाई: feminine, for रोटी)'], ['सीता ने आम खाया', 'Sita ate a mango (खाया: masculine, for आम)']]],
+    ['Grammatical gender on every noun',
+      'Every noun is masculine or feminine, even things, and adjectives, possessives and verbs agree.',
+      [['मेरा घर बड़ा है', 'My house is big'], ['मेरी किताब बड़ी है', 'My book is big']]],
+    ['Compound verbs',
+      'A second verb, emptied of its own meaning, adds completion, suddenness or benefit to the main verb.',
+      [['वह गिर पड़ा', 'He fell (down, suddenly)'], ['मैंने खा लिया', 'I ate (it, for myself)'], ['उसने दे दिया', 'He gave (it away)']]],
+    ['Conjunct verbs: noun + करना/होना',
+      'Many English verbs are a noun or adjective plus a light verb in Hindi.',
+      [['मैं इंतज़ार करूँगा', 'I will wait'], ['उसने मदद की', 'He helped']]],
+    ['Converbs instead of "and"',
+      'An event that comes first is a non-finite -कर form; only the last verb carries tense.',
+      [['वह खाना खाकर सो गया', 'He ate and slept'], ['वह गाते हुए आया', 'He came singing']]],
+    ['Dropped subjects and objects',
+      'Either can be left out when the context makes it clear. English needs a pronoun.',
+      [['खाना खाया? हाँ, खाया।', 'Did you eat? Yes, I ate (it).']]],
+    ['Free word order',
+      'Because case marking shows who did what, the order can change for emphasis or topic.',
+      [['सेब राम ने खाया', 'It was Ram who ate the apple'], ['राम ने खाया सेब', 'Ram ate the apple (afterthought)']]],
+    ['Correlatives',
+      'Relative and conditional clauses come first and are picked up by a matching word.',
+      [['जो आया, वह मेरा भाई है', 'The one who came is my brother'], ['जब तुम आओगे, तब हम चलेंगे', 'We will go when you come']]],
+    ['Honorific plural',
+      'Respect is shown with plural agreement even for one person.',
+      [['पिताजी आ रहे हैं', 'Father is coming'], ['आप कहाँ जा रहे हैं?', 'Where are you going? (polite)']]],
+    ['Reflexive possessive अपना',
+      'अपना refers back to the subject, where English uses an ordinary possessive.',
+      [['राम ने अपनी किताब पढ़ी', 'Ram read his (own) book'], ['राम ने उसकी किताब पढ़ी', 'Ram read his (someone else’s) book']]],
+    ['Echo words and reduplication',
+      'Repeating a word, or echoing it with a changed sound, adds "and the like" or intensity.',
+      [['चाय-वाय पियो', 'Have some tea or something'], ['धीरे-धीरे चलो', 'Walk slowly']]],
+    ['Emphatic particles',
+      'ही, भी and तो attach after any phrase to add "only", "also" or contrast. English uses stress or extra words.',
+      [['राम ही आया', 'Only Ram came'], ['राम भी आया', 'Ram came too'], ['राम तो आया', 'Ram, at least, came']]],
+  ];
 
   function draw(tree, gloss) {
     return HT.render.draw(tree, { functions: true, gloss, translit: false, english: '' }).svg;
@@ -109,50 +297,52 @@
   function render(el, lab) {
     const { data, save } = lab;
     const state = data.compare || (data.compare = { id: PAIRS[0].id });
-    const pair = PAIRS.find((p) => p.id === state.id) || null;
-    const en = state.en !== undefined ? state.en : (pair ? pair.tree : '');
-    const hi = state.hi !== undefined ? state.hi : (pair ? pair.hi : '');
+    const pair = PAIRS.find((p) => p.id === state.id) || PAIRS[0];
+    const open_ = new Set(data.compareOpen || []);
 
     let left = '';
     try {
-      left = en.trim() ? draw(HT.tree.fromBracket(en), false) : '<p class="hint">Write an English tree below.</p>';
+      left = draw(HT.tree.fromBracket(pair.tree), false);
     } catch (error) {
       left = `<p class="hint">${esc(error.message)}</p>`;
     }
-    let right = '';
-    const trees = hi.trim() ? HT.studio.treesFor(hi) : [];
-    if (!hi.trim()) right = '<p class="hint">Type a Hindi sentence below.</p>';
-    else if (!trees.length) right = '<p class="hint">Method 1 finds no tree for this sentence.</p>';
-    else right = draw(trees[0], !!state.gloss);
+    const trees = HT.studio.treesFor(pair.hi);
+    const right = trees.length ? draw(trees[0], !!state.gloss) : '<p class="hint">Method 1 finds no tree for this sentence.</p>';
 
     el.innerHTML = `
       <header class="page-head"><p>An English sentence and its Hindi equivalent, tree beside tree. The English trees are drawn by hand in Thomas's style;
-        the Hindi trees are Method 1's own. Pick a pair from the list, or change either side.</p></header>
+        the Hindi trees are Method 1's own. Pick a sentence from the list.</p></header>
       <div class="compare-grid">
         <section class="card compare-side">
           <h2>English</h2>
+          <p class="compare-sentence">${esc(pair.en)}</p>
           <div class="compare-tree">${left}</div>
-          <details class="compare-edit" ${pair ? '' : 'open'}><summary>Edit the English tree</summary>
-            <textarea id="cmp-en" rows="4" spellcheck="false">${esc(en)}</textarea>
-            <p class="hint">Bracket notation: [S [NP=S [N Ram]] [VP …]]. =S, =dO, =iO, =sC and =A add functions.</p>
-            <button class="btn small" id="cmp-draw-en">Draw</button></details>
         </section>
         <section class="card compare-side">
           <div class="row between"><h2>Hindi</h2>
             <label class="inline"><input type="checkbox" id="cmp-gloss" ${state.gloss ? 'checked' : ''}> Glosses</label></div>
+          <p class="compare-sentence" lang="hi">${esc(pair.hi)}</p>
           <div class="compare-tree">${right}</div>
-          <div class="row compare-hi"><input id="cmp-hi" lang="hi" value="${esc(hi)}" aria-label="Hindi sentence">
-            <button class="btn small" id="cmp-draw-hi">Draw</button>
-            <button class="btn small" id="cmp-open">Open in Make Structure</button></div>
+          <div class="row"><button class="btn small" id="cmp-open">Open in Make Structure</button></div>
         </section>
         <section class="card compare-list">
-          <h2>Pairs by part of speech</h2>
-          ${GROUPS.map((g) => `<h3>${esc(g)}</h3><ul>${PAIRS.filter((p) => p.group === g).map((p) =>
-            `<li><button class="link ${pair && p.id === pair.id ? 'on' : ''}" data-pair="${esc(p.id)}">${esc(p.en)}</button>
-              <span lang="hi">${esc(p.hi)}</span></li>`).join('')}</ul>`).join('')}
+          <div class="row between"><h2>Pairs by part of speech</h2>
+            <span><button class="link" id="cmp-open-all">Open all</button> · <button class="link" id="cmp-close-all">Close all</button></span></div>
+          ${GROUPS.map((g) => {
+            const items = PAIRS.filter((p) => p.group === g);
+            const open = open_.has(g) || pair.group === g;
+            return `<details class="compare-group" data-group="${esc(g)}" ${open ? 'open' : ''}>
+              <summary>${esc(g)} <span class="hint">(${items.length})</span></summary>
+              <ul>${items.map((p) => `<li><button class="link ${p.id === pair.id ? 'on' : ''}" data-pair="${esc(p.id)}">${esc(p.en)}</button></li>`).join('')}</ul>
+            </details>`;
+          }).join('')}
         </section>
       </div>
-      ${pair && en === pair.tree && hi === pair.hi ? `<section class="card compare-note"><h2>What to notice</h2><p>${esc(pair.note)}</p></section>` : ''}`;
+      <section class="card compare-note"><h2>What to notice</h2><p>${esc(pair.note)}</p>
+        <h3>What Hindi does that English does not</h3>
+        <ol class="compare-features">${FEATURES.map(([name, text, examples]) => `<li><b>${esc(name)}.</b> ${esc(text)}
+          <ul>${examples.map(([hi, en]) => `<li><span lang="hi">${esc(hi)}</span> <span class="hint">${esc(en)}</span></li>`).join('')}</ul></li>`).join('')}</ol>
+      </section>`;
 
     const rerender = () => { save(data); render(el, lab); };
     el.querySelectorAll('[data-pair]').forEach((b) => {
@@ -161,16 +351,20 @@
         rerender();
       };
     });
-    el.querySelector('#cmp-draw-en').onclick = () => { state.en = el.querySelector('#cmp-en').value; rerender(); };
-    const drawHi = () => { state.hi = el.querySelector('#cmp-hi').value.trim(); rerender(); };
-    el.querySelector('#cmp-draw-hi').onclick = drawHi;
-    el.querySelector('#cmp-hi').onkeydown = (e) => { if (e.key === 'Enter') drawHi(); };
+    const remember = () => {
+      data.compareOpen = [...el.querySelectorAll('.compare-group[open]')].map((d) => d.dataset.group);
+      save(data);
+    };
+    el.querySelectorAll('.compare-group').forEach((d) => { d.ontoggle = remember; });
+    const setAll = (open) => { el.querySelectorAll('.compare-group').forEach((d) => { d.open = open; }); remember(); };
+    el.querySelector('#cmp-open-all').onclick = () => setAll(true);
+    el.querySelector('#cmp-close-all').onclick = () => setAll(false);
     el.querySelector('#cmp-gloss').onchange = (e) => { state.gloss = e.target.checked; rerender(); };
     el.querySelector('#cmp-open').onclick = () => {
-      HT.studio.loadSentence(hi, 'thomas');
+      HT.studio.loadSentence(pair.hi, 'thomas');
       location.hash = '#studio';
     };
   }
 
-  HT.compare = { render, PAIRS };
+  HT.compare = { render, PAIRS, FEATURES };
 })(globalThis.HT = globalThis.HT || {});

@@ -423,13 +423,18 @@ button.link { border: 0; background: none; padding: 0; color: var(--brand); text
 .compare-grid .card { margin-bottom: 0; }
 .compare-tree { overflow-x: auto; min-height: 120px; }
 .compare-tree svg { max-width: 100%; height: auto; }
-.compare-edit textarea { width: 100%; box-sizing: border-box; font: 13px/1.5 var(--mono, monospace); }
-.compare-hi input { flex: 1 1 160px; min-width: 0; padding: 6px 10px; border: 1px solid var(--line); border-radius: 8px; font: 16px var(--deva, inherit); }
-.compare-list h3 { margin: 12px 0 4px; font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
+.compare-group { border-top: 1px solid var(--line); padding: 6px 0; }
+.compare-group summary { cursor: pointer; font-weight: 600; font-size: 14px; }
+.compare-group ul { margin: 6px 0 2px 14px !important; }
+.compare-sentence { margin: 0 0 6px; font-size: 15px; color: var(--muted); }
 .compare-list ul { list-style: none; margin: 0; padding: 0; }
 .compare-list li { margin: 3px 0; line-height: 1.4; }
-.compare-list li span { display: block; color: var(--muted); font-size: 13px; }
 .compare-list .link.on { font-weight: 700; }
 .compare-note { margin-top: 12px; }
+.compare-note h3 { margin: 18px 0 6px; font-size: 15px; }
+.compare-features { padding-left: 22px; }
+.compare-features > li { margin: 10px 0; line-height: 1.5; }
+.compare-features ul { margin: 4px 0 0; padding-left: 18px; }
+.compare-features ul li { margin: 2px 0; }
 @media (max-width: 1100px) { .compare-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .compare-list { grid-column: 1 / -1; } }
 @media (max-width: 720px) { .compare-grid { grid-template-columns: minmax(0, 1fr); } }
