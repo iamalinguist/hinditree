@@ -346,5 +346,13 @@ test('Method 5: Minimalist trees keep the words, prune non-branching nodes and p
   }
 });
 
+test('Methods 4 and 5 are closed until the Hindi Lab is entered', () => {
+  const { available } = globalThis.HT.studio;
+  assert.equal(available('thomas'), true);
+  assert.equal(available('custom'), true);
+  assert.equal(available('xbar'), false);
+  assert.equal(available('minimal'), false);
+});
+
 console.log(`${passed} passed, ${failed} failed`);
 process.exitCode = failed ? 1 : 0;

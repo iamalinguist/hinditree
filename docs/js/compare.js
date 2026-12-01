@@ -317,11 +317,22 @@
       left = `<p class="hint">${esc(error.message)}</p>`;
     }
     const trees = HT.studio.treesFor(pair.hi);
-    const right = trees.length ? draw(trees[0], !!state.gloss) : '<p class="hint">Method 1 finds no tree for this sentence.</p>';
+    // "Draw from notation": the reader's own bracket notation replaces Method 1's tree.
+    let right = '';
+    if (state.notation) {
+      try {
+        right = draw(HT.tree.fromBracket(state.notation), !!state.gloss);
+      } catch (error) {
+        right = `<p class="hint bad">${esc(error.message)}</p>`;
+      }
+    } else {
+      right = trees.length ? draw(trees[0], !!state.gloss) : '<p class="hint">Method 1 finds no tree for this sentence.</p>';
+    }
+    const notation = state.notation || (trees.length ? HT.tree.toBracket(trees[0]) : `[S ${pair.hi}]`);
 
     el.innerHTML = `
       <header class="page-head"><p>An English sentence and its Hindi equivalent, tree beside tree. The English trees are drawn by hand in Thomas's style;
-        the Hindi trees are Method 1's own. Pick a sentence from the list.</p></header>
+        the Hindi trees are Method 1's own. Pick a sentence from the list, or use Draw from notation to change part of the Hindi tree and see the result in its place.</p></header>
       <div class="compare-grid">
         <section class="card compare-side">
           <h2>English</h2>
@@ -331,9 +342,16 @@
         <section class="card compare-side">
           <div class="row between"><h2>Hindi</h2>
             <label class="inline"><input type="checkbox" id="cmp-gloss" ${state.gloss ? 'checked' : ''}> Glosses</label></div>
-          <p class="compare-sentence" lang="hi">${esc(pair.hi)}</p>
+          <p class="compare-sentence" lang="hi">${esc(pair.hi)}${state.notation ? ' <span class="pill">your notation</span>' : ''}</p>
           <div class="compare-tree">${right}</div>
-          <div class="row"><button class="btn small" id="cmp-open">Open in Make Structure</button></div>
+          ${state.editing ? `<div class="compare-notation">
+            <textarea id="cmp-notation" rows="4" spellcheck="false" lang="hi" aria-label="Bracket notation">${esc(notation)}</textarea>
+            <p class="hint">Change any part, e.g. <code>[NP=S [N राम]]</code>. =S, =dO, =iO, =sC and =A add functions; {gloss} after a word adds a gloss.</p>
+            <div class="row"><button class="btn small primary" id="cmp-draw">Draw</button>
+              ${state.notation ? '<button class="btn small" id="cmp-reset">Back to the Method 1 tree</button>' : ''}
+              <button class="btn small" id="cmp-close">Close</button></div></div>`
+          : `<div class="row"><button class="btn small" id="cmp-notation-open">Draw from notation</button>
+              ${state.notation ? '<button class="btn small" id="cmp-reset">Back to the Method 1 tree</button>' : ''}</div>`}
         </section>
         <section class="card compare-list">
           ${GROUPS.map((g) => {
@@ -374,10 +392,16 @@
     };
     el.querySelectorAll('.compare-group').forEach((d) => { d.ontoggle = remember; });
     el.querySelector('#cmp-gloss').onchange = (e) => { state.gloss = e.target.checked; rerender(); };
-    el.querySelector('#cmp-open').onclick = () => {
-      HT.studio.loadSentence(pair.hi, 'thomas');
-      location.hash = '#studio';
-    };
+    const on = (id, fn) => { const b = el.querySelector(id); if (b) b.onclick = fn; };
+    on('#cmp-notation-open', () => { state.editing = true; rerender(); });
+    on('#cmp-close', () => { state.editing = false; rerender(); });
+    on('#cmp-reset', () => { delete state.notation; rerender(); });
+    on('#cmp-draw', () => {
+      const value = el.querySelector('#cmp-notation').value.trim();
+      if (value) state.notation = value.slice(0, 5000);
+      else delete state.notation;
+      rerender();
+    });
   }
 
   HT.compare = { render, PAIRS, FEATURES, BEYOND };

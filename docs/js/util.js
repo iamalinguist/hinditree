@@ -121,5 +121,13 @@
   }
   const translit = (text) => text.split(' ').map((w) => (/[ऀ-ॿ]/.test(w) ? word(w) : w)).join(' ');
 
-  HT.util = { esc, store, toast, download, showText, encode, decode, translit };
+  /** Today's date as YYYY-MM-DD, in local time. */
+  const today = () => {
+    const d = new Date();
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  };
+  /** Whether the Hindi Lab password has been entered today. A gate, not security. */
+  const labOpen = () => store.get('labUnlocked', '') === today();
+
+  HT.util = { esc, store, toast, download, showText, encode, decode, translit, today, labOpen };
 })(globalThis.HT = globalThis.HT || {});

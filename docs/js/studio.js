@@ -21,13 +21,16 @@
     ['xbar', 'Method 4: X-Bar Theory', 'generative: X-bar'],
     ['minimal', 'Method 5: Minimalist Grammar', 'generative: Minimalist'],
   ];
+  // Methods 4 and 5 are open only to those who have entered the Hindi Lab today.
+  const LAB_ONLY = new Set(['xbar', 'minimal']);
+  const available = (id) => !LAB_ONLY.has(id) || HT.util.labOpen();
   const OPTIONS = [['oneVerb', 'Light verbs as one verb'], ['suffixes', 'Show suffixes'], ['functions', 'Functions'], ['gloss', 'Glosses'], ['translit', 'Transliteration'], ['english', 'Translation'],
     ['triangles', 'Triangles for S₂'], ['align', 'Align words'], ['color', 'Colour'], ['blank', 'Blank labels (quiz)']];
 
   const s = {
     text: '', english: '', note: '', tokens: [], trees: [], index: 0, tree: null, chunks: null,
     error: '', warnings: [], exercise: null, feedback: null,
-    method: METHODS.some(([id]) => id === store.get('method')) ? store.get('method') : 'thomas',
+    method: METHODS.some(([id]) => id === store.get('method')) && available(store.get('method')) ? store.get('method') : 'thomas',
     level: 4,
     opts: { functions: true, gloss: false, translit: false, triangles: false, align: true, color: true, blank: false, ...store.get('options', {}), english: false },
     // The analysed Hindi sentence that the English translation belongs to,
@@ -135,6 +138,7 @@
 
   /** Opens a sentence in Make Structure with a given method. */
   function loadSentence(text, method) {
+    if (!available(method)) method = 'thomas';
     remember();
     s.method = method;
     store.set('method', method);
@@ -217,7 +221,7 @@
       tree, trees: [], tokens: [], chunks: null, error: '', warnings: [], word: null, selected: [], exercise: null, feedback: null,
       text: String(data.text || T.text(tree)).slice(0, 1000), english: String(data.english || '').slice(0, 1000), englishFor: String(data.text || T.text(tree)).slice(0, 1000),
       note: String(data.note || '').slice(0, 2000), step: Infinity, zoom: 0,
-      method: ['custom', 'xbar', 'minimal'].includes(data.method) || isLegacyId(data.method) ? data.method : 'thomas',
+      method: (data.method === 'custom' || isLegacyId(data.method) || (LAB_ONLY.has(data.method) && available(data.method))) ? data.method : 'thomas',
       level: Math.min(6, Math.max(1, Math.floor(Number(data.level)) || 4)),
     });
     s.opts.triangles = !!data.triangles;
@@ -225,6 +229,7 @@
 
 
   function setMethod(id) {
+    if (!available(id)) id = 'thomas';
     remember();
     s.method = id;
     store.set('method', id);
@@ -592,6 +597,8 @@
     const scroll = canvas ? [canvas.scrollLeft, canvas.scrollTop] : [0, 0];
     const bracketsOpen = !!host.querySelector('#bracket-box[open]');
     host.classList.toggle('presenting', s.presenting);
+    // The Lab password is entered for one day: after that, a Lab-only method falls back to Method 1.
+    if (!available(s.method)) setMethod('thomas');
     host.innerHTML = `
       <section class="card compose">
         <label class="grow">Hindi sentence
@@ -604,7 +611,7 @@
         <div class="row">
           <button class="btn primary" data-act="analyse">Analyse</button>
           <label class="inline">Method <select id="method">${METHODS.map(([id, name, tag]) =>
-            `<option value="${id}" ${id === s.method ? 'selected' : ''}>${esc(name)} · ${esc(tag)}</option>`).join('')}</select></label>
+            `<option value="${id}" ${id === s.method ? 'selected' : ''} ${available(id) ? '' : 'disabled'}>${esc(name)} · ${esc(tag)}${available(id) ? '' : ' · 🔒 Hindi Lab'}</option>`).join('')}</select></label>
         </div>
       </section>
       ${messages()}
@@ -1021,5 +1028,5 @@ ${body}`;
     for (const type of ['online', 'offline']) window.addEventListener(type, () => { if (host && host.isConnected) render(); });
   }
 
-  HT.studio = { METHODS, FUNCTIONS, init, mount, loadExample, loadExercise, loadSaved, loadSentence, predict, treeFor, treesFor, setMethod, state: s };
+  HT.studio = { METHODS, LAB_ONLY, available, FUNCTIONS, init, mount, loadExample, loadExercise, loadSaved, loadSentence, predict, treeFor, treesFor, setMethod, state: s };
 })(globalThis.HT = globalThis.HT || {});

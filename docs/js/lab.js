@@ -54,12 +54,9 @@ Problems and counterexamples:
   const TABS = [['concepts', 'Concepts'], ['compare', 'Compare'], ['words', 'Word categories'], ['tests', 'Constituency tests'],
     ['corpus', 'Corpus'], ['judgements', 'Judgements'], ['argument', 'Building an argument'], ['whatzit', 'Whatzit?']];
 
-  const today = () => {
-    const d = new Date();
-    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-  };
+  const { today } = HT.util;
   const password = () => `hinditree${String(new Date().getDate()).padStart(2, '0')}`;
-  const unlocked = () => store.get('labUnlocked', '') === today();
+  const unlocked = HT.util.labOpen;
 
   const newId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
   function load() {

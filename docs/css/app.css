@@ -433,6 +433,8 @@ button.link { border: 0; background: none; padding: 0; color: var(--brand); text
 .compare-list li { margin: 3px 0; line-height: 1.4; }
 .compare-list .link.on { font-weight: 700; }
 .compare-note { margin-top: 12px; }
+.compare-notation textarea { font: 14px/1.5 var(--mono); }
+.compare-notation .hint code { font-size: 12px; }
 .compare-note h3 { margin: 18px 0 6px; font-size: 15px; }
 .compare-features { padding-left: 22px; }
 .compare-features > li { margin: 10px 0; line-height: 1.5; }
@@ -440,3 +442,37 @@ button.link { border: 0; background: none; padding: 0; color: var(--brand); text
 .compare-features ul li { margin: 2px 0; }
 @media (max-width: 1100px) { .compare-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .compare-list { grid-column: 1 / -1; } }
 @media (max-width: 720px) { .compare-grid { grid-template-columns: minmax(0, 1fr); } }
+
+/* Theme switch (top right) */
+.theme-button { margin-left: auto; display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; border: 1px solid transparent; border-radius: 8px; background: none; color: var(--ink); cursor: pointer; }
+.theme-button:hover { background: var(--bg); border-color: var(--line); color: var(--brand); }
+.theme-button .icon-sun, [data-theme="dark"] .theme-button .icon-moon { display: none; }
+[data-theme="dark"] .theme-button .icon-sun { display: block; }
+
+/* Dark theme: the palette changes; trees stay on white, like paper, so they
+   look the same on screen as in exported files. */
+[data-theme="dark"] {
+  color-scheme: dark;
+  --ink: #e7e4f2;
+  --muted: #a7a2bd;
+  --line: #34304a;
+  --bg: #14121d;
+  --paper: #1e1b2b;
+  --brand: #ad9bff;
+  --brand-soft: #2d2648;
+  --gold: #f4b942;
+}
+[data-theme="dark"] input, [data-theme="dark"] select, [data-theme="dark"] textarea, [data-theme="dark"] .btn,
+[data-theme="dark"] .wz-num { border-color: #4a4562; }
+[data-theme="dark"] .btn.primary, [data-theme="dark"] .btn.primary:hover:not(:disabled),
+[data-theme="dark"] .switch .btn.on, [data-theme="dark"] .chip.first { color: #14121d; }
+[data-theme="dark"] #toast { background: #e7e4f2; color: #14121d; }
+[data-theme="dark"] dialog { background: var(--paper); color: var(--ink); }
+[data-theme="dark"] .canvas, [data-theme="dark"] .compare-tree svg,
+[data-theme="dark"] svg[aria-label^="Syntax tree"], [data-theme="dark"] svg[aria-label^="Kāraka"] { background: #fff; border-radius: 8px; }
+/* Pale status colours keep dark text. */
+[data-theme="dark"] :is(.notice.error, .notice.warn, .notice.info, .readings, .oneverb-note, .word.missing, .wc-sentence mark,
+  .wc-choices .btn.right, .wc-choices .btn.wrong, .quiz-grid .right, .quiz-grid .wrong) { color: #24213a; }
+[data-theme="dark"] .hint.bad, [data-theme="dark"] .btn.danger, [data-theme="dark"] .draw.danger, [data-theme="dark"] .wz-mark { color: #ff8fa3; }
+[data-theme="dark"] .example .pattern { color: #e9c06a; }
+.method.locked > summary { opacity: .55; }

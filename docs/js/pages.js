@@ -152,10 +152,15 @@ VP -> PP* NP? NP? V TENSE?`;
     const current = HT.studio.state.method;
     const LEVEL = { thomas: 'beginners', method2: 'novice', custom: 'customise', xbar: 'intermediate', minimal: 'advanced' };
     const KIND = Object.fromEntries(HT.studio.METHODS.map(([id, , tag]) => [id, tag]));
-    const card = (id, title, summary, body, use = 'Use this method', buttons = '') => `<details class="card method" data-method="${id}">
+    const card = (id, title, summary, body, use = 'Use this method', buttons = '') => {
+      // Methods 4 and 5 open only after the Hindi Lab password has been entered today.
+      const locked = !HT.studio.available(id);
+      return `<details class="card method ${locked ? 'locked' : ''}" data-method="${id}">
       <summary><span class="method-title">${esc(title)}</span><span class="pill tag">${esc(KIND[id])}</span><span class="pill">${LEVEL[id]}</span>${id === current ? '<span class="pill">In use</span>' : ''}
-        <span class="method-summary">${esc(summary)}</span></summary>
-      <div class="method-body">${body}<div class="row method-actions">${buttons}<button class="btn primary" data-use="${id}">${esc(use)}</button></div></div></details>`;
+        ${locked ? '<span class="pill">🔒 Hindi Lab</span>' : ''}<span class="method-summary">${esc(summary)}</span></summary>
+      <div class="method-body">${locked ? `<p>This method is open to Hindi Lab users. <a href="#lab">Enter the Hindi Lab</a> with today’s password, then come back to use it.</p>`
+        : `${body}<div class="row method-actions">${buttons}<button class="btn primary" data-use="${id}">${esc(use)}</button></div>`}</div></details>`;
+    };
 
     el.innerHTML = `
       <header class="page-head"><p>Click a method to see its rules. Make Structure uses the method you choose here.</p></header>
@@ -375,7 +380,7 @@ VP -> PP* NP? NP? V TENSE?`;
         'Method 5, Minimalist grammar: it uses the Method 4 parse, so it has the same gaps. Features, Agree and case are not drawn, and every subject is placed in vP, even with unaccusative verbs.',
         'Method 4, X-bar theory: fronted (scrambled) objects, relative clauses on objects (जो किताब मैंने पढ़ी), PRO subjects of non-finite clauses, and VP-shell analyses of ditransitives. There is no visible C in relative clauses, and P marks only the lexical verb. The chapter-by-chapter notation applies to Method 1 only.',
       ]],
-      ['What is the Hindi Lab?', 'A space for building arguments about Hindi, with tabs in the order a newcomer needs them: Concepts, Compare (an English tree beside its Hindi equivalent), method lessons, a Corpus, and Whatzit? research questions. Each question has a data set of sentences with your judgements (* for ungrammatical, ? for doubtful); run it against a method to see where the analysis accepts sentences it should reject, or rejects sentences it should accept. The password marks the Lab as a space for invited students; it is not a security lock. Data stay in your browser.'],
+      ['What is the Hindi Lab?', 'A space for building arguments about Hindi, with tabs in the order a newcomer needs them: Concepts, Compare (an English tree beside its Hindi equivalent), method lessons, a Corpus, and Whatzit? research questions. Each question has a data set of sentences with your judgements (* for ungrammatical, ? for doubtful); run it against a method to see where the analysis accepts sentences it should reject, or rejects sentences it should accept. The password marks the Lab as a space for invited students; it is not a security lock. Entering it also opens Methods 4 (X-bar) and 5 (Minimalist) for the rest of the day. Data stay in your browser.'],
       ['Does it work without the internet?', 'Yes, except Convert, which needs an online translation service. Download the site folder and open index.html.'],
       ['What technology does the Hindi tree app use behind the scenes?', 'Everything runs in your browser; there is no server, database or account. The site is plain HTML, CSS and JavaScript without frameworks, hosted on GitHub Pages. A lexicon of Hindi words and verb forms suggests a category for each word. A chart parser (a ranked form of the CKY algorithm) then finds every tree that the chosen grammar allows and lists the most likely first. Trees are drawn as SVG, which is also how PNG, JPEG and LaTeX exports are produced. When you choose Convert, the English sentence is sent to the free MyMemory translation service, so this one feature needs the internet. The interface font, DM Mono, is loaded from Google Fonts. Saved examples stay in your browser storage.'],
     ];
