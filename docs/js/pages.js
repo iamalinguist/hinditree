@@ -157,7 +157,7 @@ VP -> PP* NP? NP? V TENSE?`;
       const locked = !HT.studio.available(id);
       return `<details class="card method ${locked ? 'locked' : ''}" data-method="${id}">
       <summary><span class="method-title">${esc(title)}</span><span class="pill tag">${esc(KIND[id])}</span><span class="pill">${LEVEL[id]}</span>${id === current ? '<span class="pill">In use</span>' : ''}
-        ${locked ? '<span class="pill">🔒 Hindi Lab</span>' : ''}<span class="method-summary">${esc(summary)}</span></summary>
+        <span class="method-summary">${esc(summary)}</span></summary>
       <div class="method-body">${locked ? `<p>This method is open to Hindi Lab users. <a href="#lab">Enter the Hindi Lab</a> with today’s password, then come back to use it.</p>`
         : `${body}<div class="row method-actions">${buttons}<button class="btn primary" data-use="${id}">${esc(use)}</button></div>`}</div></details>`;
     };

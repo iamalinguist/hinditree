@@ -364,7 +364,6 @@
           }).join('')}
           <details class="compare-group" data-group="${esc(BEYOND_NAME)}" ${open_.has(BEYOND_NAME) ? 'open' : ''}>
             <summary>${esc(BEYOND_NAME)} <span class="hint">(${BEYOND.length})</span></summary>
-            <p class="hint">These English trees are HindiTree's own: the book does not draw these constructions.</p>
             <ul>${BEYOND.map(([what, id]) => {
               const p = PAIRS.find((x) => x.id === id);
               return `<li><button class="link ${p.id === pair.id ? 'on' : ''}" data-pair="${esc(p.id)}">${esc(p.en)}</button> <span class="hint">${esc(what)}</span></li>`;

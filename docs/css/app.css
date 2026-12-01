@@ -417,7 +417,7 @@ dialog .row { margin-top: 10px; }
 .lab-tabs .on .lab-step { color: inherit; }
 .concept-ex { margin: 8px 0; padding: 10px 12px; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; white-space: pre-wrap; font: 15px/1.7 var(--deva); }
 .concept-see { font-size: 13px; color: var(--muted); }
-button.link { border: 0; background: none; padding: 0; color: var(--brand); text-decoration: underline; text-underline-offset: 2px; cursor: pointer; font: inherit; }
+button.link { border: 0; background: none; padding: 0; color: var(--brand); text-decoration: underline; text-underline-offset: 2px; cursor: pointer; font: inherit; text-align: left; }
 .concept-form input, .concept-form select { padding: 7px 10px; border: 1px solid var(--line); border-radius: 8px; font: 14px var(--sans); }
 
 /* Hindi Lab, Compare: English and Hindi trees side by side, with the list of pairs */
@@ -432,6 +432,7 @@ button.link { border: 0; background: none; padding: 0; color: var(--brand); text
 .compare-list ul { list-style: none; margin: 0; padding: 0; }
 .compare-list li { margin: 3px 0; line-height: 1.4; }
 .compare-list .link.on { font-weight: 700; }
+.compare-list li .hint { display: block; font-size: 12px; line-height: 1.3; }
 .compare-note { margin-top: 12px; }
 .compare-notation textarea { font: 14px/1.5 var(--mono); }
 .compare-notation .hint code { font-size: 12px; }
