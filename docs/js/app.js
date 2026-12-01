@@ -107,7 +107,6 @@
     dialog.innerHTML = `<h2>How to cite HindiTree</h2>
       <div class="cite-list">${list.map(([style, text], i) => `<section class="cite-item"><div class="row between"><b>${style}</b>
         <button class="btn small" data-cite="${i}">Copy</button></div><pre class="cite-text">${esc(text)}</pre></section>`).join('')}</div>
-      <p class="hint">If you use Method 2 (Toy Fragment), please also cite the paper by Tripathi and Rathod.</p>
       <div class="row end"><button class="btn" data-close>Close</button></div>`;
     dialog.querySelector('[data-close]').onclick = () => dialog.close();
     dialog.querySelectorAll('[data-cite]').forEach((b) => {
