@@ -295,6 +295,30 @@ Problems and counterexamples:
           'A judgement is a speaker’s report that a sentence sounds natural or not. What speakers report is acceptability. Grammaticality is what an analysis predicts: whether the grammar generates the sentence.',
           'An argument succeeds when the two line up. If your grammar generates a sentence that speakers reject, it overgenerates. If it fails to generate one they accept, it undergenerates. “Test the data” in each Whatzit? question reports exactly these two outcomes.',
         ] },
+        { title: 'How to claim a sentence is grammatical', paras: [
+          'Grammaticality cannot be observed. What you observe is acceptability: speakers’ reactions. Grammaticality is a conclusion you argue for: the sentence is acceptable because the grammar allows it, not because of something else. The argument has four steps.',
+        ], ol: [
+          'Establish acceptability properly: several native speakers, a short context for each sentence, a scale (1 to 7) or a forced choice, and a note of who each speaker is.',
+          'Rule out reasons for a judgement that are not grammar: meaning, context, processing and school norms (next card).',
+          'Use a minimal pair to show what the grammar is responding to.',
+          'State the rule and show that it accepts every ✓ sentence and rejects every * sentence. “Test the data” in Whatzit? does this.',
+        ] },
+        { title: 'Odd, but not ungrammatical', head: ['Reason', 'Example', 'Verdict'], rows: [
+          ['Meaning', 'पत्थर ने रोटी खाई (“a stone ate the bread”)', '# odd in meaning; the structure is the same as राम ने रोटी खाई'],
+          ['Context', 'रोटी राम ने खाई: odd out of the blue, natural as an answer to रोटी किसने खाई?', '✓ once a context is given'],
+          ['Processing', 'वह लड़का, जिसे वह लड़की, जिसे मैं जानता हूँ, पसंद करती है, कल आया (“the boy whom the girl whom I know likes came yesterday”)', 'hard to follow, but grammatical: each relative clause is built by the same rule as the short जिसे मैं जानता हूँ'],
+          ['School norms', 'मेरे को भूख लगी है for मुझे भूख लगी है; मैंने बोला कि … for मैंने कहा कि …', '% said by many speakers and called “wrong” at school; a regional or colloquial variant, not ungrammatical for those speakers'],
+        ], paras: [
+          'If a sentence becomes acceptable once a context is given or the processing load is reduced (shorter, less nested), that supports grammaticality. If it is still rejected, that points to ungrammaticality.',
+        ] },
+        { title: 'Minimal pair and rule', paras: [
+          'राम ने रोटी खाई ✓ and *राम ने रोटी खाता है differ only in aspect, and every speaker rejects the second in every context. So the contrast comes from a rule: a transitive subject takes ने only when the verb is perfective. The rule accepts the first sentence and rejects the second.',
+          'A corpus helps only one way. Finding a form in texts shows that it occurs, not that it is grammatical (texts contain errors). Not finding it does not show that it is ungrammatical.',
+        ] },
+        { title: 'What a defensible claim looks like', paras: [
+          '“राम ने रोटी खाई is grammatical in standard Hindi. Speakers accept it in neutral contexts (n = 8, mean 6.8 of 7). Its minimal pair *राम ने रोटी खाता है is rejected in every context. The rule ‘ने requires perfective aspect’ accepts the first and rejects the second.”',
+          'The claim is always relative to a variety of Hindi and to a grammar, never absolute. (The figures here are an illustration; report your own.)',
+        ] },
         { title: 'Marks linguists use', table: [
           ['no mark or ✓', 'acceptable', 'राम ने रोटी खाई'],
           ['*', 'unacceptable', '*राम ने रोटी खाता है'],
@@ -378,9 +402,12 @@ Problems and counterexamples:
     el.innerHTML = `<header class="page-head"><p>${esc(content.intro)}</p></header>
       <div class="lesson-cards">${content.sections.map((sec, i) => `<section class="card lesson-card">
         <h2>${esc(sec.title)}</h2>
+        ${sec.rows ? `<table class="ff marks"><tr>${sec.head.map((h) => `<th>${esc(h)}</th>`).join('')}</tr>${sec.rows.map(([a, ex, b]) =>
+          `<tr><td>${esc(a)}</td><td lang="hi">${esc(ex)}</td><td>${esc(b)}</td></tr>`).join('')}</table>` : ''}
         ${(sec.table ? `<table class="ff marks"><tr><th>Mark</th><th>Meaning</th><th>Example</th></tr>${sec.table.map(([m, meaning, ex]) =>
           `<tr><td>${esc(m)}</td><td>${esc(meaning)}</td><td lang="hi">${esc(ex)}</td></tr>`).join('')}</table>` : '')}
         ${(sec.paras || []).map((p) => `<p>${esc(p)}</p>`).join('')}
+        ${sec.ol ? `<ol>${sec.ol.map((item) => `<li>${esc(item)}</li>`).join('')}</ol>` : ''}
         ${sec.list ? `<ul>${sec.list.map((item) => `<li>${esc(item)}</li>`).join('')}</ul>` : ''}
         ${sec.add ? `<pre class="mono example-lines" lang="hi">${esc(sec.add.text)}</pre>
           <button class="btn small" data-add="${i}">Add these to my data set</button>` : ''}
